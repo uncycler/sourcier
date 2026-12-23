@@ -1,6 +1,5 @@
 'use server';
 
-import JoinRequestApprovedEmail from "@/emails/joinRequestApprovedEmail";
 import { ensureActiveMember } from "@/features/membership/membership.service";
 import { DEFAULT_MEMBER_ROLE } from "@/features/membership/utils";
 import { notAuthenticated, notFound } from "@/lib/serviceError";
@@ -8,14 +7,10 @@ import { isServiceError } from "@/lib/utils";
 import { sew } from "@/middleware/sew";
 import { getAuthenticatedUser, withAuth } from "@/middleware/withAuth";
 import { withMinimumOrgRole } from "@/middleware/withMinimumOrgRole";
-import { render } from "@react-email/components";
 import { OrgRole } from "@sourcier/db";
-import { env, getSMTPConnectionURL } from "@sourcier/shared";
-import { createTransport } from "nodemailer";
 import { logger } from "../logger";
 import { __unsafePrisma } from "@/prisma";
 import { SINGLE_TENANT_ORG_ID } from "@/lib/constants";
-import JoinRequestSubmittedEmail from "@/emails/joinRequestSubmittedEmail";
 
 // eslint-disable-next-line authz/require-auth-wrapper -- calls getAuthenticatedUser() directly; runs pre-org-membership so cannot use withAuth
 export const createAccountRequest = async () => sew(async () => {
@@ -60,59 +55,6 @@ export const createAccountRequest = async () => sew(async () => {
         },
     });
 
-    const smtpConnectionUrl = getSMTPConnectionURL();
-    if (smtpConnectionUrl && env.EMAIL_FROM_ADDRESS) {
-        // TODO: This is needed because we can't fetch the origin from the request headers when this is called
-        // on user creation (the header isn't set when next-auth calls onCreateUser for some reason)
-        const deploymentUrl = env.AUTH_URL;
-
-        const owners = await __unsafePrisma.user.findMany({
-            where: {
-                orgs: {
-                    some: {
-                        orgId: org.id,
-                        role: "OWNER",
-                    },
-                },
-            },
-        });
-
-        if (owners.length === 0) {
-            logger.error(`Failed to find any owners for org ${org.id} when drafting email for account request from ${user.id}`);
-        } else {
-            const html = await render(JoinRequestSubmittedEmail({
-                baseUrl: deploymentUrl,
-                requestor: {
-                    name: user.name ?? undefined,
-                    email: user.email,
-                    avatarUrl: user.image ?? undefined,
-                },
-                orgName: org.name,
-                orgImageUrl: org.imageUrl ?? undefined,
-            }));
-
-            const ownerEmails = owners
-                .map((owner) => owner.email)
-                .filter((email): email is string => email !== null);
-
-            const transport = createTransport(smtpConnectionUrl);
-            const result = await transport.sendMail({
-                to: ownerEmails,
-                from: env.EMAIL_FROM_ADDRESS,
-                subject: `New account request for ${org.name} on Sourcier`,
-                html,
-                text: `New account request for ${org.name} on Sourcier by ${user.name ?? user.email}`,
-            });
-
-            const failed = result.rejected.concat(result.pending ?? []).filter(Boolean);
-            if (failed.length > 0) {
-                logger.error(`Failed to send account request email to ${ownerEmails.join(', ')}: ${failed}`);
-            }
-        }
-    } else {
-        logger.warn(`SMTP_CONNECTION_URL or EMAIL_FROM_ADDRESS not set. Skipping account request email to owner`);
-    }
-
     return {
         success: true,
         existingRequest: false,
@@ -125,9 +67,6 @@ export const approveAccountRequest = async (requestId: string) => sew(async () =
             const request = await prisma.accountRequest.findUnique({
                 where: {
                     id: requestId,
-                },
-                include: {
-                    requestedBy: true,
                 },
             });
 
@@ -149,36 +88,6 @@ export const approveAccountRequest = async (requestId: string) => sew(async () =
                 },
             });
 
-
-            // Send approval email to the user
-            const smtpConnectionUrl = getSMTPConnectionURL();
-            if (smtpConnectionUrl && env.EMAIL_FROM_ADDRESS) {
-                const html = await render(JoinRequestApprovedEmail({
-                    baseUrl: env.AUTH_URL,
-                    user: {
-                        name: request.requestedBy.name ?? undefined,
-                        email: request.requestedBy.email,
-                        avatarUrl: request.requestedBy.image ?? undefined,
-                    },
-                    orgName: org.name,
-                }));
-
-                const transport = createTransport(smtpConnectionUrl);
-                const result = await transport.sendMail({
-                    to: request.requestedBy.email,
-                    from: env.EMAIL_FROM_ADDRESS,
-                    subject: `Your request to join ${org.name} has been approved`,
-                    html,
-                    text: `Your request to join ${org.name} on Sourcier has been approved. You can now access the organization at ${env.AUTH_URL}`,
-                });
-
-                const failed = result.rejected.concat(result.pending ?? []).filter(Boolean);
-                if (failed.length > 0) {
-                    logger.error(`Failed to send approval email to ${request.requestedBy.email}: ${failed}`);
-                }
-            } else {
-                logger.warn(`SMTP_CONNECTION_URL or EMAIL_FROM_ADDRESS not set. Skipping approval email to ${request.requestedBy.email}`);
-            }
 
             return {
                 success: true,

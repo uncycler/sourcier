@@ -176,10 +176,8 @@ model Org {
   /// in shared/src/utils.ts
   isCredentialsLoginEnabled Boolean @default(true)
 
-  /// @deprecated This property can be controlled by the environment
-  /// variable `AUTH_EMAIL_CODE_LOGIN_ENABLED`. To ensure that we use
-  /// the correct setting, use the helper function `isEmailCodeLoginEnabled`
-  /// in shared/src/utils.ts
+  /// @deprecated Unused. Email code login has been removed. The column is kept so
+  /// that existing databases do not need a destructive migration.
   isEmailCodeLoginEnabled Boolean @default(false)
 
   /// Markdown message displayed before sign-in; null means no message.

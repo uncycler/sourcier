@@ -9,7 +9,7 @@ This is a fork of [Sourcebot](https://github.com/sourcebot-dev/sourcebot). Index
 - **Code search** across all indexed repos and branches, with regular expressions, boolean queries, and filters by repo, file, language, or symbol.
 - **File browsing** with syntax highlighting, history, blame, and diffs.
 - **Connections** to GitHub, GitLab, Bitbucket, Gitea, Gerrit, Azure DevOps, and generic Git hosts.
-- **Authentication** with email and password, email codes, or anonymous access, plus API keys for the [REST API](docs/api-reference/sourcier-public.openapi.json).
+- **Authentication** with email and password, or anonymous access, plus API keys for the [REST API](docs/api-reference/sourcier-public.openapi.json).
 
 ## Get started
 

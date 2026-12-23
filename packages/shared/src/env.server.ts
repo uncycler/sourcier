@@ -156,16 +156,6 @@ const options = {
 
         DATA_CACHE_DIR: z.string(),
 
-        // Email
-        // Either SMTP_CONNECTION_URL or SMTP_HOST must be set to enable transactional emails.
-        // @see: shared/src/smtp.ts for more details.
-        SMTP_CONNECTION_URL: z.string().url().optional(),
-        SMTP_HOST: z.string().optional(),
-        SMTP_PORT: z.coerce.number().optional(),
-        SMTP_USERNAME: z.string().optional(),
-        SMTP_PASSWORD: z.string().optional(),
-        EMAIL_FROM_ADDRESS: z.string().email().optional(),
-
         LOGTAIL_TOKEN: z.string().optional(),
         LOGTAIL_HOST: z.string().url().optional(),
 
@@ -247,15 +237,6 @@ const options = {
          * `Org.isCredentialsLoginEnabled` setting is used.
          */
         AUTH_CREDENTIALS_LOGIN_ENABLED: booleanSchema.optional(),
-
-        /**
-         * @deprecated Configure email code login via the UI in Settings → Security
-         * instead. When set, this env var overrides the UI setting and locks the toggle;
-         * when unset, the DB-backed `Org.isEmailCodeLoginEnabled` setting is used. Left
-         * optional (rather than defaulting to 'false') so we can detect whether it was
-         * explicitly set.
-         */
-        AUTH_EMAIL_CODE_LOGIN_ENABLED: booleanSchema.optional(),
 
         /**
          * @deprecated Configure anonymous access via the UI in Settings → Security

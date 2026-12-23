@@ -131,23 +131,23 @@ export const InviteMembersDialog = ({ className }: InviteMembersDialogProps) => 
                     shouldFocus: true,
                 });
                 setShouldFocusEmails(true);
-                toast({ description: `Failed to send invites. Reason: ${result.message}` });
+                toast({ description: `Failed to create invites. Reason: ${result.message}` });
                 return;
             }
 
-            toast({ description: `Successfully sent ${emails.length} invite${emails.length === 1 ? "" : "s"}.` });
+            toast({ description: `Created ${emails.length} invite${emails.length === 1 ? "" : "s"}. Copy the invite link from the members list to share it.` });
             form.reset();
             setOpen(false);
             router.refresh();
         } catch {
             form.setError("emails", {
                 type: "server",
-                message: "Something went wrong while sending invites.",
+                message: "Something went wrong while creating invites.",
             }, {
                 shouldFocus: true,
             });
             setShouldFocusEmails(true);
-            toast({ description: "Failed to send invites." });
+            toast({ description: "Failed to create invites." });
         }
     };
 
@@ -166,7 +166,7 @@ export const InviteMembersDialog = ({ className }: InviteMembersDialogProps) => 
                 <DialogHeader>
                     <DialogTitle>Invite members</DialogTitle>
                     <DialogDescription>
-                        Invite new members to your organization.
+                        Create invites, then share each invite link from the members list.
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
@@ -206,7 +206,7 @@ export const InviteMembersDialog = ({ className }: InviteMembersDialogProps) => 
                         <DialogFooter>
                             <Button type="submit" disabled={isSendDisabled}>
                                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                                Send invites
+                                Create invites
                             </Button>
                         </DialogFooter>
                     </form>
