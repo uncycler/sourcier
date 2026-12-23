@@ -37,6 +37,24 @@ Then run it with [Docker Compose](docker-compose.yml). See the [configuration do
 
 For local development, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## MCP access
+
+You can give AI agents access to Sourcier over MCP with [agentgateway](https://agentgateway.dev/docs/standalone/latest/). Its [OpenAPI gateway](https://agentgateway.dev/docs/standalone/latest/integrations/mcp/servers/openapi/) reads the spec that Sourcier serves at `/api/openapi.json` and exposes each [REST API](docs/api-reference/sourcier-public.openapi.json) endpoint as an MCP tool, such as `search`, `getFileSource`, or `findReferences`.
+
+```yaml
+# config.yaml
+mcp:
+  port: 4000
+  targets:
+    - name: sourcier
+      openapi:
+        schema:
+          url: http://localhost:3000/api/openapi.json
+        host: localhost:3000
+```
+
+Start Sourcier, run `agentgateway -f config.yaml`, and connect your MCP client to `http://localhost:4000/mcp`. Unless anonymous access is enabled, set the `Authorization: Bearer <API key>` header in the client. agentgateway forwards it to Sourcier.
+
 ## License
 
 This project is distributed under the [Functional Source License, Version 1.1, ALv2 Future License](LICENSE.md). Third-party components, such as [zoekt](vendor/zoekt), keep their original licenses.
