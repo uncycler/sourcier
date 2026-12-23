@@ -11,6 +11,19 @@ This is a fork of [Sourcebot](https://github.com/sourcebot-dev/sourcebot). Index
 - **Connections** to GitHub, GitLab, Bitbucket, Gitea, Gerrit, Azure DevOps, and generic Git hosts.
 - **Authentication** with email and password, email codes, or anonymous access, plus API keys for the [REST API](docs/api-reference/sourcier-public.openapi.json).
 
+## Supported Git providers
+
+| Provider | Supported versions |
+|---|---|
+| [GitHub](docs/docs/connections/github.mdx) | GitHub.com, Enterprise Server, Enterprise Cloud |
+| [GitLab](docs/docs/connections/gitlab.mdx) | GitLab.com, Self Managed (CE and EE), Dedicated |
+| [Gitea](docs/docs/connections/gitea.mdx) | Gitea Cloud, self-hosted |
+| Bitbucket | [Cloud](docs/docs/connections/bitbucket-cloud.mdx), [Data Center](docs/docs/connections/bitbucket-data-center.mdx) |
+| Azure DevOps | [Cloud](docs/docs/connections/ado-cloud.mdx), [Server](docs/docs/connections/ado-server.mdx) |
+| [Gerrit](docs/docs/connections/gerrit.mdx) | Self-hosted, without authentication |
+| [Other Git hosts](docs/docs/connections/generic-git-host.mdx) | Any host, by clone URL |
+| [Local repositories](docs/docs/connections/local-repos.mdx) | Git repositories in a local directory, read-only |
+
 ## Get started
 
 Build the image from this repository:
