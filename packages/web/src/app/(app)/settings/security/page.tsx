@@ -2,13 +2,12 @@ import { AnonymousAccessEnabledSettingsCard } from "./components/anonymousAccess
 import { InviteLinkEnabledSettingsCard } from "./components/inviteLinkEnabledSettingsCard";
 import { MemberApprovalRequiredSettingsCard } from "./components/memberApprovalRequiredSettingsCard";
 import { CredentialsLoginEnabledSettingsCard } from "./components/credentialsLoginEnabledSettingsCard";
-import { EmailCodeLoginEnabledSettingsCard } from "./components/emailCodeLoginEnabledSettingsCard";
 import { LoginMessageSettingsCard } from "./components/loginMessageSettingsCard";
 import { isAnonymousAccessEnabled } from "@/lib/anonymousAccess";
 import { createInviteLink } from "@/lib/utils";
 import { authenticatedPage } from "@/middleware/authenticatedPage";
 import { OrgRole } from "@sourcier/db";
-import { env, getSMTPConnectionURL, isCredentialsLoginEnabled, isEmailCodeLoginEnabled, isMemberApprovalRequired } from "@sourcier/shared";
+import { env, isCredentialsLoginEnabled, isMemberApprovalRequired } from "@sourcier/shared";
 import { SettingsCardGroup } from "../components/settingsCard";
 
 export default authenticatedPage(async ({ org }) => {
@@ -51,10 +50,6 @@ export default authenticatedPage(async ({ org }) => {
                 <SettingsCardGroup>
                     <CredentialsLoginEnabledSettingsCard
                         isCredentialsLoginEnabled={isCredentialsLoginEnabled(org)}
-                    />
-                    <EmailCodeLoginEnabledSettingsCard
-                        isEmailCodeLoginEnabled={isEmailCodeLoginEnabled(org)}
-                        isEmailServiceConfigured={!!getSMTPConnectionURL() && !!env.EMAIL_FROM_ADDRESS}
                     />
                 </SettingsCardGroup>
 

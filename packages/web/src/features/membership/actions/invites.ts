@@ -1,6 +1,5 @@
 'use server';
 
-import InviteUserEmail from "@/emails/inviteUserEmail";
 import { ensureActiveMember } from "@/features/membership/membership.service";
 import { DEFAULT_MEMBER_ROLE } from "@/features/membership/utils";
 import { SINGLE_TENANT_ORG_ID } from "@/lib/constants";
@@ -11,12 +10,9 @@ import { sew } from "@/middleware/sew";
 import { getAuthenticatedUser, withAuth } from "@/middleware/withAuth";
 import { withMinimumOrgRole } from "@/middleware/withMinimumOrgRole";
 import { __unsafePrisma } from "@/prisma";
-import { render } from "@react-email/components";
 import { OrgRole } from "@sourcier/db";
-import { env, getSMTPConnectionURL, isMemberApprovalRequired } from "@sourcier/shared";
+import { isMemberApprovalRequired } from "@sourcier/shared";
 import { StatusCodes } from "http-status-codes";
-import { createTransport } from "nodemailer";
-import { logger } from "../logger";
 
 export const createInvites = async (emails: string[]): Promise<{ success: boolean } | ServiceError> => sew(() =>
     withAuth(async ({ org, user, role, prisma }) =>
@@ -67,65 +63,6 @@ export const createInvites = async (emails: string[]): Promise<{ success: boolea
                 })),
                 skipDuplicates: true,
             });
-
-            // Send invites to recipients
-            const smtpConnectionUrl = getSMTPConnectionURL();
-            if (smtpConnectionUrl && env.EMAIL_FROM_ADDRESS) {
-                await Promise.all(emails.map(async (email) => {
-                    const invite = await prisma.invite.findUnique({
-                        where: {
-                            recipientEmail_orgId: {
-                                recipientEmail: email,
-                                orgId: org.id,
-                            },
-                        },
-                        include: {
-                            org: true,
-                        }
-                    });
-
-                    if (!invite) {
-                        return;
-                    }
-
-                    const recipient = await prisma.user.findUnique({
-                        where: {
-                            email,
-                        },
-                    });
-                    const inviteLink = `${env.AUTH_URL}/redeem?invite_id=${invite.id}`;
-                    const transport = createTransport(smtpConnectionUrl);
-                    const html = await render(InviteUserEmail({
-                        baseUrl: env.AUTH_URL,
-                        host: {
-                            name: user.name ?? undefined,
-                            email: user.email,
-                            avatarUrl: user.image ?? undefined,
-                        },
-                        recipient: {
-                            name: recipient?.name ?? undefined,
-                        },
-                        orgName: invite.org.name,
-                        orgImageUrl: invite.org.imageUrl ?? undefined,
-                        inviteLink,
-                    }));
-
-                    const result = await transport.sendMail({
-                        to: email,
-                        from: env.EMAIL_FROM_ADDRESS,
-                        subject: `Join ${invite.org.name} on Sourcier`,
-                        html,
-                        text: `Join ${invite.org.name} on Sourcier by clicking here: ${inviteLink}`,
-                    });
-
-                    const failed = result.rejected.concat(result.pending ?? []).filter(Boolean);
-                    if (failed.length > 0) {
-                        logger.error(`Failed to send invite email to ${email}: ${failed}`);
-                    }
-                }));
-            } else {
-                logger.warn(`SMTP_CONNECTION_URL or EMAIL_FROM_ADDRESS not set. Skipping invite email to ${emails.join(", ")}`);
-            }
 
             return {
                 success: true,

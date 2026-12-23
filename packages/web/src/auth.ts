@@ -2,20 +2,16 @@ import 'next-auth/jwt';
 import { cache } from "react";
 import NextAuth, { DefaultSession, Session, User as AuthJsUser } from "next-auth"
 import Credentials from "next-auth/providers/credentials"
-import EmailProvider from "next-auth/providers/nodemailer";
 import { __unsafePrisma } from "@/prisma";
-import { env, getSMTPConnectionURL } from "@sourcier/shared";
+import { env } from "@sourcier/shared";
 import { User } from '@sourcier/db';
 import 'next-auth/jwt';
 import type { Provider } from "next-auth/providers";
 import { verifyCredentialsRequestSchema } from './lib/schemas';
-import { createTransport } from 'nodemailer';
-import { render } from '@react-email/render';
-import MagicLinkEmail from './emails/magicLinkEmail';
 import bcrypt from 'bcryptjs';
 import { SINGLE_TENANT_ORG_ID } from './lib/constants';
 import { EncryptedPrismaAdapter } from '@/lib/encryptedPrismaAdapter';
-import { isEmailCodeLoginEnabled, isCredentialsLoginEnabled } from '@sourcier/shared'
+import { isCredentialsLoginEnabled } from '@sourcier/shared'
 import { onCreateUser } from './features/membership/onCreateUser';
 
 export const runtime = 'nodejs';
@@ -63,40 +59,6 @@ declare module 'next-auth/jwt' {
 export const getProviders = async () => {
     const providers: IdentityProvider[] = [];
     const org = await __unsafePrisma.org.findUnique({ where: { id: SINGLE_TENANT_ORG_ID } });
-
-    const smtpConnectionUrl = getSMTPConnectionURL();
-    if (smtpConnectionUrl && env.EMAIL_FROM_ADDRESS && isEmailCodeLoginEnabled(org!)) {
-        providers.push({
-            __provider: EmailProvider({
-                server: smtpConnectionUrl,
-                from: env.EMAIL_FROM_ADDRESS,
-                maxAge: 60 * 10,
-                generateVerificationToken: async () => {
-                    const token = String(Math.floor(100000 + Math.random() * 900000));
-                    return token;
-                },
-                sendVerificationRequest: async ({ identifier, provider, token }) => {
-                    const transport = createTransport(provider.server);
-                    const html = await render(MagicLinkEmail({ token: token }));
-                    const result = await transport.sendMail({
-                        to: identifier,
-                        from: provider.from,
-                        subject: 'Log in to Sourcier',
-                        html,
-                        text: `Log in to Sourcier using this code: ${token}`
-                    });
-
-                    const failed = result.rejected.concat(result.pending ?? []).filter(Boolean);
-                    if (failed.length) {
-                        throw new Error(`Email(s) (${failed.join(", ")}) could not be sent`);
-                    }
-                },
-            }),
-            type: "nodemailer",
-            id: "nodemailer",
-            purpose: "sso",
-        });
-    }
 
     if (isCredentialsLoginEnabled(org!)) {
         providers.push({
@@ -284,8 +246,6 @@ const nextAuthResult = NextAuth(async () => ({
     pages: {
         signIn: "/login",
         error: "/login/error",
-        // We set redirect to false in signInOptions so we can pass the email in as a param
-        // verifyRequest: "/login/verify",
     }
 }));
 

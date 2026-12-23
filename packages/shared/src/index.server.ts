@@ -12,7 +12,6 @@ export {
     getRepoPath,
     getRepoIdFromPath,
     isCredentialsLoginEnabled,
-    isEmailCodeLoginEnabled,
     isMemberApprovalRequired,
 } from "./utils.js";
 export * from "./constants.js";
@@ -40,9 +39,6 @@ export {
     getDBSchema,
     getNodePgConnectionConfig,
 } from "./db.js";
-export {
-    getSMTPConnectionURL,
-} from "./smtp.js";
 export {
     createRedisClient,
 } from "./redis.js";

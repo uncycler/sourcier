@@ -122,14 +122,6 @@ export const isCredentialsLoginEnabled = (org: Org): boolean => {
     return org.isCredentialsLoginEnabled;
 }
 
-export const isEmailCodeLoginEnabled = (org: Org): boolean => {
-    if (env.AUTH_EMAIL_CODE_LOGIN_ENABLED !== undefined) {
-        return env.AUTH_EMAIL_CODE_LOGIN_ENABLED === 'true';
-    }
-
-    return org.isEmailCodeLoginEnabled;
-}
-
 export const isMemberApprovalRequired = (org: Org): boolean => {
     if (env.REQUIRE_APPROVAL_NEW_MEMBERS !== undefined) {
         return env.REQUIRE_APPROVAL_NEW_MEMBERS === 'true';

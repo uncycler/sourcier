@@ -31,19 +31,6 @@ const syncDeprecatedEnvVars = async () => {
         }
     }
 
-    // Sync email code login setting from the (deprecated) env var (only if explicitly set)
-    if (env.AUTH_EMAIL_CODE_LOGIN_ENABLED !== undefined) {
-        const isEmailCodeLoginEnabled = env.AUTH_EMAIL_CODE_LOGIN_ENABLED === 'true';
-        const org = await __unsafePrisma.org.findUnique({ where: { id: SINGLE_TENANT_ORG_ID } });
-        if (org && org.isEmailCodeLoginEnabled !== isEmailCodeLoginEnabled) {
-            await __unsafePrisma.org.update({
-                where: { id: org.id },
-                data: { isEmailCodeLoginEnabled },
-            });
-            logger.info(`Email code login set to ${isEmailCodeLoginEnabled} via AUTH_EMAIL_CODE_LOGIN_ENABLED environment variable`);
-        }
-    }
-
     // Sync anonymous access setting from the (deprecated) env var (only if explicitly set)
     if (env.FORCE_ENABLE_ANONYMOUS_ACCESS !== undefined) {
         const isAnonymousAccessEnabled = env.FORCE_ENABLE_ANONYMOUS_ACCESS === 'true';
