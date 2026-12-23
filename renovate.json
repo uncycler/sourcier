@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests"
+  ],
+  "osvVulnerabilityAlerts": true,
+  "separateMinorPatch": true,
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Automerge fix releases once CI passes. The release age leaves time for a broken or compromised release to be pulled.",
+      "matchUpdateTypes": ["patch"],
+      "minimumReleaseAge": "3 days",
+      "automerge": true
+    },
+    {
+      "description": "Automerge rebuilt Docker base images, which carry OS security fixes.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "automerge": true
+    },
+    {
+      "description": "Automerge security fixes that need a minor release. Majors are still reviewed by hand.",
+      "matchJsonata": ["isVulnerabilityAlert = true"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Each `resolutions` override is keyed to a consumer's version range (e.g. `ajv@npm:^6.12.4`). Bumping its value across a major hands that consumer an incompatible API, so override majors are changed by hand.",
+      "matchDepTypes": ["resolutions"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Next.js and typescript-eslint use the TypeScript JS API, which TypeScript 7 does not ship. Other workspaces only run `tsc` and can use TypeScript 7.",
+      "matchFileNames": ["packages/web/package.json"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6"
+    }
+  ]
+}
