@@ -1,0 +1,21 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { apiHandler } from '@/lib/apiHandler';
+
+export const dynamic = 'force-dynamic';
+
+async function loadOpenApiDocument() {
+    const openApiPath = path.resolve(process.cwd(), '../../docs/api-reference/sourcier-public.openapi.json');
+    return JSON.parse(await fs.readFile(openApiPath, 'utf8'));
+}
+
+// eslint-disable-next-line authz/require-auth-wrapper -- public OpenAPI spec, intentionally unauthenticated
+export const GET = apiHandler(async () => {
+    const document = await loadOpenApiDocument();
+
+    return Response.json(document, {
+        headers: {
+            'Content-Type': 'application/vnd.oai.openapi+json;version=3.0.3',
+        },
+    });
+});

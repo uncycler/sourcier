@@ -1,0 +1,32 @@
+---
+title: FAQ
+---
+
+This page covers a range of frequently asked questions about Sourcier's built-in authentication system.
+
+<AccordionGroup>
+<Accordion title="Can I disable the authentication system?">
+    No, the authentication system can't be disabled. To let users in without an account, enable
+    [anonymous access](/docs/configuration/auth/access-settings#anonymous-access).
+</Accordion>
+
+<Accordion title="I don't want to restrict access to my Sourcier deployment, what should I do?">
+    Enable [anonymous access](/docs/configuration/auth/access-settings#anonymous-access) so users can search without signing in.
+
+    Unless member approval is required, anyone can also sign up for an account on your deployment and immediately be granted access.
+</Accordion>
+
+<Accordion title="Does any data related to authentication (emails, passwords, etc) leave my deployment?">
+    **No data related to authentication (or your code) leaves your deployment**. Authentication is handled
+    purely by your deployment and the authentication providers you configure. 
+
+    This data does not leave your device and is stored within in the database managed by your deployment. If you're
+    using credential login, passwords are encrypted at rest and in transit.
+</Accordion>
+
+<Accordion title="How does Sourcier implement authentication?">
+    Sourcier uses [Auth.js](https://authjs.dev/) as its underlying authentication framework. Auth.js provides authentication providers
+    (credentials, Google, GitHub, etc) and an interface to enable user registration and log in. Internally, Auth.js uses JWT to provide
+    Sourcier secure and reliable information about user authentication.
+</Accordion>
+</AccordionGroup>

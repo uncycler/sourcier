@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  devcontainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.noci
+    volumes:
+      - ..:/workspaces/sourcier:cached
+      - go-modules:/home/node/go
+      - yarn-cache:/home/node/.yarn/berry/cache
+    command: sleep infinity
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/postgres
+      REDIS_URL: redis://redis:6379
+      ZOEKT_WEBSERVER_URL: http://localhost:6070
+      CTAGS_COMMAND: ctags
+      AUTH_SECRET: "00000000000000000000000000000000000000000000"
+      AUTH_URL: http://localhost:3000
+      DATA_CACHE_DIR: /workspaces/sourcier/.sourcier
+      SOURCIER_ENCRYPTION_KEY: "00000000000000000000000000000000"
+      NODE_ENV: development
+      SOURCIER_LOG_LEVEL: debug
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    volumes:
+      # postgres 18+ stores data in /var/lib/postgresql/<major>/docker and refuses to
+      # start with a volume mounted at the legacy /var/lib/postgresql/data path.
+      - postgres-data:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+volumes:
+  go-modules:
+  yarn-cache:
+  postgres-data:
+  redis-data:

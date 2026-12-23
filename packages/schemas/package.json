@@ -1,0 +1,23 @@
+{
+    "name": "@sourcier/schemas",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "build": "yarn generate && tsc",
+        "generate": "tsx tools/generate.ts",
+        "watch": "nodemon --watch ../../schemas -e json -x 'yarn build'",
+        "postinstall": "yarn build"
+    },
+    "devDependencies": {
+        "@apidevtools/json-schema-ref-parser": "^16.0.0",
+        "glob": "^15.0.0",
+        "json-schema-to-typescript": "^16.0.0",
+        "nodemon": "^3.1.10",
+        "tsx": "^4.21.0",
+        "typescript": "^7.0.0"
+    },
+    "exports": {
+        "./v2/*": "./dist/v2/*.js",
+        "./v3/*": "./dist/v3/*.js"
+    }
+}

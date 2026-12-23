@@ -1,0 +1,81 @@
+---
+title: "Docker Compose"
+---
+
+This guide will teach you how to deploy Sourcier using [Docker Compose](https://github.com/uncycler/sourcier/blob/main/docker-compose.yml). This is the simplest way to get started with Sourcier, and should only take a couple minutes.
+
+If you are looking to deploy onto Kubernetes, see the [Kubernetes (Helm)](/docs/deployment/k8s) guide.
+
+## System requirements
+- RAM: Ensure your environment has at least 4GB of RAM. Insufficient memory may cause your Sourcier deployment to be unstable.
+- Docker & Docker Compose: Make sure both are installed and up-to-date.
+
+For a more detailed requirements breakdown, please check out our [sizing guide](/docs/deployment/sizing-guide).
+
+## Steps
+
+### Obtain the Docker Compose file
+
+Download the [docker-compose.yml](https://github.com/uncycler/sourcier/blob/main/docker-compose.yml) file from the Sourcier repository.
+
+```bash wrap icon="terminal"
+curl -o docker-compose.yml https://raw.githubusercontent.com/uncycler/sourcier/main/docker-compose.yml
+```
+
+### Create a config.json
+
+In the same directory as the `docker-compose.yml` file, create a [configuration file](/docs/configuration/config-file). The configuration file is a JSON file that configures Sourcier's behaviour, including which repos to index.
+
+```bash wrap icon="terminal" Create example config
+touch config.json
+echo '{
+    "$schema": "https://raw.githubusercontent.com/uncycler/sourcier/main/schemas/v3/index.json",
+    // Comments are supported.
+    // This config creates a single connection to GitHub.com that
+    // indexes the Sourcier repository
+    "connections": {
+        "starter-connection": {
+            "type": "github",
+            "repos": [
+                "uncycler/sourcier"
+            ]
+        }
+    }
+}' > config.json
+```
+
+### Launch your instance
+
+Update the secrets in the `docker-compose.yml` and then run Sourcier using:
+
+```bash wrap icon="terminal"
+docker compose up
+```
+
+Navigate to [http://localhost:3000](http://localhost:3000) to access your Sourcier instance.
+
+## Next steps
+
+Congrats, you've deployed Sourcier! Check out the following guides to learn more.
+
+#### Configuration
+
+<CardGroup cols={2}>
+    <Card title="Index your code" icon="book" href="/docs/connections/indexing-your-code">
+        Connect Sourcier to your code hosts and configure which repos to index.
+    </Card>
+    <Card title="Authentication" icon="lock" href="/docs/configuration/auth/authentication">
+        Configure how users sign in to your instance.
+    </Card>
+    <Card title="Sizing guide" icon="gauge" href="/docs/deployment/sizing-guide">
+        Right-size your deployment based on the number of repos you're indexing.
+    </Card>
+</CardGroup>
+
+#### Features
+
+<CardGroup cols={1}>
+    <Card title="Code search" icon="magnifying-glass" href="/docs/features/search/code-search">
+        Search and navigate across all your repos and branches.
+    </Card>
+</CardGroup>

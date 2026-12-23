@@ -1,0 +1,32 @@
+{
+    "name": "@sourcier/db",
+    "version": "0.1.0",
+    "main": "dist/index.js",
+    "private": true,
+    "scripts": {
+        "build": "yarn prisma:generate && tsc",
+        "postinstall": "yarn build",
+        "prisma:generate": "prisma generate",
+        "prisma:generate:watch": "prisma generate --watch",
+        "prisma:migrate:dev": "prisma migrate dev",
+        "prisma:migrate:prod": "prisma migrate deploy",
+        "prisma:migrate:reset": "prisma migrate reset",
+        "prisma:db:push": "prisma db push",
+        "prisma:studio": "prisma studio",
+        "tool:prisma": "tsx tools/runPrismaCommand.ts",
+        "tool:run-script": "tsx tools/scriptRunner.ts"
+    },
+    "devDependencies": {
+        "@types/argparse": "^2.0.16",
+        "argparse": "^3.0.0",
+        "prisma": "^7.0.0",
+        "tsx": "^4.21.0",
+        "typescript": "^7.0.0"
+    },
+    "dependencies": {
+        "@prisma/adapter-pg": "7.10.1",
+        "@prisma/client": "7.10.1",
+        "@types/readline-sync": "^1.4.8",
+        "readline-sync": "^1.4.10"
+    }
+}

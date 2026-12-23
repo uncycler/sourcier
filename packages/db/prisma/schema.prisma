@@ -1,0 +1,340 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  // Generate next to this workspace's @prisma/client, so the generated client's
+  // `@prisma/client/runtime` imports resolve whether or not Yarn hoists it.
+  // (It is not hoisted while this workspace and web use different TypeScript
+  // versions, since @prisma/client has an optional typescript peer.)
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// @note: The @map annotation is required to maintain backwards compatibility
+/// with the existing database.
+/// @note: In the generated client, these mapped values will be in pascalCase.
+/// This behaviour will change in prisma v7. See: https://github.com/prisma/prisma/issues/8446#issuecomment-3356119713
+enum CodeHostType {
+  github
+  gitlab
+  gitea
+  gerrit
+  bitbucketServer         @map("bitbucket-server")
+  bitbucketCloud          @map("bitbucket-cloud")
+  genericGitHost          @map("generic-git-host")
+  azuredevops
+}
+
+model Repo {
+  id                    Int                    @id @default(autoincrement())
+  name                  String /// Full repo name, including the vcs hostname (ex. github.com/uncycler/sourcier)
+  displayName           String? /// Display name of the repo for UI (ex. uncycler/sourcier)
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  isFork                Boolean
+  isArchived            Boolean
+  isPublic              Boolean                @default(false)
+  isAutoCleanupDisabled Boolean                @default(false) /// If true, automatic cleanup of this repo when it becomes orphaned will be disabled.
+  metadata              Json /// For schema see repoMetadataSchema in packages/shared/src/types.ts
+  cloneUrl              String
+  webUrl                String?
+  connections           RepoToConnection[]
+  imageUrl              String?
+  defaultBranch         String?
+
+  indexedAt           DateTime? /// When the repo was last indexed successfully.
+  indexedCommitHash   String? /// The commit hash of the last indexed commit (on HEAD).
+  latestIndexingJobId String? /// The latest indexing job in the workload queue.
+  firstIndexingJobFinishedAt DateTime? /// When the first indexing job reached a terminal state, whether successful or failed.
+  pushedAt            DateTime? /// The timestamp of the most recent commit across all branches.
+
+  external_id           String /// The id of the repo in the external service
+  external_codeHostType CodeHostType /// The type of the external service (e.g., github, gitlab, etc.)
+  external_codeHostUrl  String /// The base url of the external service (e.g., https://github.com)
+
+  org   Org @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId Int
+
+  visits RepoVisit[]
+
+  @@unique([external_id, external_codeHostUrl, orgId])
+  @@index([orgId])
+  @@index([orgId, firstIndexingJobFinishedAt])
+  @@index([indexedAt])
+}
+
+/// Matches the union of `type` fields in the schema.
+/// @see: schemas/v3/connection.type.ts
+enum ConnectionType {
+  github
+  gitlab
+  gitea
+  gerrit
+  bitbucket
+  azuredevops
+  git
+}
+
+model Connection {
+  id                 Int                  @id @default(autoincrement())
+  name               String
+  config             Json
+  isDeclarative      Boolean              @default(false)
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  repos              RepoToConnection[]
+
+  // The type of connection (e.g., github, gitlab, etc.)
+  connectionType ConnectionType
+
+  /// When the connection was last synced successfully.
+  syncedAt           DateTime?
+  latestSyncJobId    String? /// The most recently started connection sync job.
+  firstSyncJobFinishedAt DateTime? /// When the first sync job reached a terminal state, whether successful or failed.
+
+  // The organization that owns this connection
+  org   Org @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId Int
+
+  @@unique([name, orgId])
+  @@index([orgId, firstSyncJobFinishedAt])
+}
+
+model RepoToConnection {
+  addedAt DateTime @default(now())
+
+  connection   Connection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  connectionId Int
+
+  repo   Repo @relation(fields: [repoId], references: [id], onDelete: Cascade)
+  repoId Int
+
+  @@id([connectionId, repoId])
+  @@index([repoId, connectionId])
+}
+
+model Invite {
+  /// The globally unique invite id
+  id String @id @default(cuid())
+
+  /// Time of invite creation
+  createdAt DateTime @default(now())
+
+  /// The email of the recipient of the invite
+  recipientEmail String
+
+  /// The user that created the invite
+  host       User   @relation(fields: [hostUserId], references: [id], onDelete: Cascade)
+  hostUserId String
+
+  /// The organization the invite is for
+  org   Org @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId Int
+
+  @@unique([recipientEmail, orgId])
+}
+
+model AccountRequest {
+  id String @id @default(cuid())
+
+  createdAt DateTime @default(now())
+
+  requestedBy   User   @relation(fields: [requestedById], references: [id], onDelete: Cascade)
+  requestedById String @unique
+
+  org   Org @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId Int
+
+  @@unique([requestedById, orgId])
+}
+
+model Org {
+  id          Int          @id @default(autoincrement())
+  name        String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  members     UserToOrg[]
+  connections Connection[]
+  repos       Repo[]
+  apiKeys     ApiKey[]
+  isOnboarded Boolean      @default(false)
+  imageUrl    String?
+
+  /// @deprecated This property can be controlled by the environment
+  /// variable `REQUIRE_APPROVAL_NEW_MEMBERS`. To ensure that we use
+  /// the correct setting, use the helper function `isMemberApprovalRequired`
+  /// in shared/src/utils.ts
+  memberApprovalRequired Boolean @default(true)
+
+  /// @deprecated This property can be controlled by the environment
+  /// variable `AUTH_CREDENTIALS_LOGIN_ENABLED`. To ensure that we use
+  /// the correct setting, use the helper function `isCredentialsLoginEnabled`
+  /// in shared/src/utils.ts
+  isCredentialsLoginEnabled Boolean @default(true)
+
+  /// @deprecated This property can be controlled by the environment
+  /// variable `AUTH_EMAIL_CODE_LOGIN_ENABLED`. To ensure that we use
+  /// the correct setting, use the helper function `isEmailCodeLoginEnabled`
+  /// in shared/src/utils.ts
+  isEmailCodeLoginEnabled Boolean @default(false)
+
+  /// Markdown message displayed before sign-in; null means no message.
+  loginMessage String?
+
+  /// @deprecated This property can be overriden by the environment
+  /// variable `FORCE_ENABLE_ANONYMOUS_ACCESS`. Use the helper function
+  /// `isAnonymousAccessEnabled` in web/src/lib/anonymousAccess.ts
+  isAnonymousAccessEnabled Boolean @default(false)
+
+  /// List of pending invites to this organization
+  invites Invite[]
+
+  /// The invite id for this organization
+  inviteLinkEnabled Boolean @default(false)
+  inviteLinkId      String?
+
+  accountRequests AccountRequest[]
+
+  repoVisits RepoVisit[]
+
+}
+
+enum OrgRole {
+  OWNER
+  MEMBER
+}
+
+model UserToOrg {
+  joinedAt DateTime @default(now())
+
+  /// The linked organization
+  org   Org @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId Int
+
+  /// The linked user
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  role OrgRole @default(MEMBER)
+
+  /// When set, the membership is suspended and the user is treated as a
+  /// non-member for auth purposes (see `getAuthContext`).
+  suspendedAt DateTime?
+
+  /// Last time the user performed an authenticated action *in this org*. Unlike
+  /// `User.lastActiveAt` (which is global to the instance), this is scoped to
+  /// the membership, so it distinguishes a member who has been active in this
+  /// org from one who was provisioned but never signed in here. Null means the
+  /// member has never been active in this org.
+  lastActiveAt DateTime?
+
+  @@id([orgId, userId])
+}
+
+model ApiKey {
+  name String
+  hash String @id @unique
+
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  org   Org @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId Int
+
+  createdBy   User   @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  createdById String
+}
+
+// @see : https://authjs.dev/concepts/database-models#user
+model User {
+  id              String                 @id @default(cuid())
+  name            String?
+  email           String                 @unique
+  hashedPassword  String?
+  emailVerified   DateTime?
+  image           String?
+  accounts        Account[]
+  orgs            UserToOrg[]
+  accountRequest  AccountRequest?
+
+  /// List of pending invites that the user has created
+  invites Invite[]
+
+  apiKeys ApiKey[]
+
+  repoVisits RepoVisit[]
+
+  /// Per-user JWT version. Incremented to invalidate every active session for
+  /// this user on their next request. Compared against the `sessionVersion`
+  /// claim baked into the JWT cookie at mint time.
+  sessionVersion Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  /// Last time the user performed an authenticated action.
+  lastActiveAt DateTime?
+
+}
+
+// @see : https://authjs.dev/concepts/database-models#account
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  providerId        String
+  providerAccountId String
+  providerType      String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, providerAccountId])
+}
+
+// @see : https://authjs.dev/concepts/database-models#verificationtoken
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model RepoVisit {
+  id        String   @id @default(cuid())
+  /// visitedAt is updated everytime a repo is visited.
+  visitedAt DateTime @default(now()) @updatedAt
+  // lastPromotedAt is updated only when a repo is promoted into the top k
+  // most recently viewed repositories.
+  lastPromotedAt DateTime @default(now())
+
+  repo   Repo   @relation(fields: [repoId], references: [id], onDelete: Cascade)
+  repoId Int
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  org   Org @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId Int
+
+  @@unique([repoId, userId])
+  @@index([userId, orgId, visitedAt])
+}
+
+// OAuth2 Authorization Server models
+// @see: https://datatracker.ietf.org/doc/html/rfc6749
+

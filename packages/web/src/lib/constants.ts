@@ -1,0 +1,9 @@
+export const MOBILE_UNSUPPORTED_SPLASH_SCREEN_DISMISSED_COOKIE_NAME = 'sb.mobile-unsupported-splash-screen-dismissed';
+export const OPTIONAL_PROVIDERS_LINK_SKIPPED_COOKIE_NAME = 'sb.optional-providers-link-skipped';
+
+export const SINGLE_TENANT_ORG_ID = 1;
+export const SINGLE_TENANT_ORG_NAME = 'default';
+
+export { SOURCIER_SUPPORT_URL } from "@sourcier/shared/client";
+
+export const OFFERINGS_DOCS_LINK = "https://github.com/uncycler/sourcier"
