@@ -121,3 +121,14 @@ You can optionally include a scope to indicate which package is affected:
 
 - `feat(web):` feature in the web package
 - `fix(worker):` bug fix in the worker package (`backend/`)
+
+## Releasing
+
+Push a version tag from `main`:
+
+```sh
+git tag v1.2.3
+git push origin v1.2.3
+```
+
+CI runs the checks, publishes the Docker image to `uncycler/sourcier`, and creates a GitHub release that lists every commit since the previous one. Tags with a suffix, such as `v1.2.3-rc1`, are published as pre-releases and do not update `latest`.
