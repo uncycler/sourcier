@@ -224,10 +224,10 @@ const MeControlDropdownMenu = ({
                         <DropdownMenuSeparator />
                         <AppearanceDropdownMenuGroup />
                         <DropdownMenuItem asChild>
-                            <a href={`/settings`}>
+                            <Link href="/settings">
                                 <SettingsIcon className="h-4 w-4 mr-2" />
                                 <span>Settings</span>
-                            </a>
+                            </Link>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuGroup>
