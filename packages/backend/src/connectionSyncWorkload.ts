@@ -1,5 +1,5 @@
 import { PrismaClient } from "@sourcier/db";
-import { ConnectionConfig } from "@sourcier/schemas/v3/index.type";
+import { ConnectionConfig } from "@sourcier/schemas/v1/index.type";
 import {
     CONNECTION_QUEUE,
     createLogger,

@@ -1,4 +1,4 @@
-import { GerritConnectionConfig } from "@sourcier/schemas/v3/index.type";
+import { GerritConnectionConfig } from "@sourcier/schemas/v1/index.type";
 import { createLogger } from '@sourcier/shared';
 import fetch from 'cross-fetch';
 import micromatch from "micromatch";

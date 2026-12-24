@@ -17,7 +17,6 @@
         "typescript": "^7.0.0"
     },
     "exports": {
-        "./v2/*": "./dist/v2/*.js",
-        "./v3/*": "./dist/v3/*.js"
+        "./v1/*": "./dist/v1/*.js"
     }
 }

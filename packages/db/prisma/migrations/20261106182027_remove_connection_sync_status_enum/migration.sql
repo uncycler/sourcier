@@ -1,3 +1,0 @@
--- DropEnum
-DROP TYPE "ConnectionSyncStatus";
-

@@ -4,8 +4,8 @@ import {
     Repo,
     RepoToConnection,
 } from "@sourcier/db";
-import { ConnectionConfig } from "@sourcier/schemas/v3/connection.type";
-import { Settings as SettingsSchema } from "@sourcier/schemas/v3/index.type";
+import { ConnectionConfig } from "@sourcier/schemas/v1/connection.type";
+import { Settings as SettingsSchema } from "@sourcier/schemas/v1/index.type";
 import {
     DataOf,
     JobEnqueueOptions,

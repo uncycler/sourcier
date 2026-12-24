@@ -1,6 +1,6 @@
 import { createBitbucketCloudClient as createBitbucketCloudClientBase } from "@coderabbitai/bitbucket/cloud";
 import { createBitbucketServerClient as createBitbucketServerClientBase } from "@coderabbitai/bitbucket/server";
-import { BitbucketConnectionConfig } from "@sourcier/schemas/v3/bitbucket.type";
+import { BitbucketConnectionConfig } from "@sourcier/schemas/v1/bitbucket.type";
 import type { ClientOptions, ClientPathsWithMethod, Middleware } from "openapi-fetch";
 import { createLogger } from "@sourcier/shared";
 import { measure, fetchWithRetry } from "./utils.js";

@@ -1,7 +1,7 @@
 import { Gitlab, ProjectSchema } from "@gitbeaker/rest";
 import { getTokenFromConfig } from "@sourcier/shared";
 import { createLogger } from "@sourcier/shared";
-import { GitlabConnectionConfig } from "@sourcier/schemas/v3/gitlab.type";
+import { GitlabConnectionConfig } from "@sourcier/schemas/v1/gitlab.type";
 import { env } from "@sourcier/shared";
 import micromatch from "micromatch";
 import { processPromiseResults, throwIfAnyFailed } from "./connectionUtils.js";

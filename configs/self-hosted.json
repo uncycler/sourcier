@@ -1,5 +1,5 @@
 {
-    "$schema": "../schemas/v3/index.json",
+    "$schema": "../schemas/v1/index.json",
     "connections": {
         "example-1": {
             "type": "github",

@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { env } from './env.server.js';
-import { Token } from '@sourcier/schemas/v3/shared.type';
+import { Token } from '@sourcier/schemas/v1/shared.type';
 import { API_KEY_PREFIX } from './constants.js';
 
 const algorithm = 'aes-256-cbc';

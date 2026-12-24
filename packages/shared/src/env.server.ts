@@ -1,5 +1,5 @@
-import { indexSchema } from "@sourcier/schemas/v3/index.schema";
-import { SourcierConfig } from "@sourcier/schemas/v3/index.type";
+import { indexSchema } from "@sourcier/schemas/v1/index.schema";
+import { SourcierConfig } from "@sourcier/schemas/v1/index.type";
 import { createEnv } from "@t3-oss/env-core";
 import { Ajv } from "ajv";
 import { readFile } from 'fs/promises';

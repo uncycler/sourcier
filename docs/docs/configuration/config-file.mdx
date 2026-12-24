@@ -3,8 +3,8 @@ title: Config File
 sidebarTitle: Config file
 ---
 
-import ConfigSchema from '/snippets/schemas/v3/index.schema.mdx'
-import EnvironmentOverridesSchema from '/snippets/schemas/v3/environmentOverrides.schema.mdx'
+import ConfigSchema from '/snippets/schemas/v1/index.schema.mdx'
+import EnvironmentOverridesSchema from '/snippets/schemas/v1/environmentOverrides.schema.mdx'
 
 When self-hosting Sourcier, you **must** provide it a config file. This is done by defining a config file in a volume that's mounted to Sourcier, and providing the path to this
 file in the `CONFIG_PATH` environment variable. For example:
@@ -21,7 +21,7 @@ The config file tells Sourcier which repos to index and various other settings a
 
 # Config File Schema
 
-The config file you provide Sourcier must follow the [schema](https://github.com/uncycler/sourcier/blob/main/schemas/v3/index.json). This schema consists of the following properties:
+The config file you provide Sourcier must follow the [schema](https://github.com/uncycler/sourcier/blob/main/schemas/v1/index.json). This schema consists of the following properties:
 
 - [Connections](/docs/connections/indexing-your-code) (`connections`): Defines a set of connections that tell Sourcier which repos to index and from where
 - [Settings](#settings) (`settings`): Additional settings to tweak your Sourcier deployment
@@ -130,7 +130,7 @@ You can override / set environment variables from the config file by using the `
 **Note:** Overrides are **not** set as system environment variables, and instead are resolved at runtime on startup and stored in memory.
 
 <Accordion title="Schema reference">
-[schemas/v3/environmentOverrides.json](https://github.com/uncycler/sourcier/blob/main/schemas/v3/environmentOverrides.json)
+[schemas/v1/environmentOverrides.json](https://github.com/uncycler/sourcier/blob/main/schemas/v1/environmentOverrides.json)
 
 <EnvironmentOverridesSchema />
 </Accordion>
