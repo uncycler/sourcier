@@ -55,6 +55,9 @@ jobs:
   image:
     name: image
     needs: check
+    # Holds the Docker Hub credentials. Only version tags publish, so other runs
+    # do not use it.
+    environment: ${{ github.event_name == 'push' && github.ref_type == 'tag' && 'default' || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
