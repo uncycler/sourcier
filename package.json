@@ -40,7 +40,7 @@
         "node-gyp/glob": "^14.0.0",
         "sucrase/glob": "^14.0.0",
         "rimraf@npm:5.0.10/glob": "^14.0.0",
-        "@opentelemetry/resources": "3.1.2",
+        "@opentelemetry/resources": "3.2.0",
         "@opentelemetry/core": "^3.0.0",
         "path-to-regexp@^8": "^8.4.0",
         "picomatch@^4": "^4.0.4",
