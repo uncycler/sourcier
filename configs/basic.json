@@ -1,5 +1,5 @@
 {
-    "$schema": "../schemas/v3/index.json",
+    "$schema": "../schemas/v1/index.json",
     // Note: to include private repositories, you must provide an authentication token.
     // See: configs/auth.json for a example.
     "connections": {

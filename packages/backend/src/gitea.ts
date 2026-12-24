@@ -1,6 +1,6 @@
 import { getTokenFromConfig } from "@sourcier/shared";
 import { createLogger } from '@sourcier/shared';
-import { GiteaConnectionConfig } from '@sourcier/schemas/v3/gitea.type';
+import { GiteaConnectionConfig } from '@sourcier/schemas/v1/gitea.type';
 import { env } from "@sourcier/shared";
 import fetch from 'cross-fetch';
 import { Api, giteaApi, Repository as GiteaRepository, HttpResponse } from 'gitea-js';

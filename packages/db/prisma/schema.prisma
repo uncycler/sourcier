@@ -68,7 +68,7 @@ model Repo {
 }
 
 /// Matches the union of `type` fields in the schema.
-/// @see: schemas/v3/connection.type.ts
+/// @see: schemas/v1/connection.type.ts
 enum ConnectionType {
   github
   gitlab

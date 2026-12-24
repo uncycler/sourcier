@@ -4,7 +4,7 @@ import { z } from "zod";
 import { DEFAULT_CONFIG_SETTINGS } from "./constants.js";
 import { ConfigSettings } from "./types.js";
 import { Org, Repo } from "@sourcier/db";
-import type { SourcierConfig } from "@sourcier/schemas/v3/index.type";
+import type { SourcierConfig } from "@sourcier/schemas/v1/index.type";
 import path from "path";
 import { env, isRemotePath, loadConfig } from "./env.server.js";
 

@@ -28,11 +28,8 @@
       "@/public/*": [
         "./public/*"
       ],
-      "@sourcier/schemas/v3/*": [
-        "../schemas/src/v3/*"
-      ],
-      "@sourcier/schemas/v2/*": [
-        "../schemas/src/v2/*"
+      "@sourcier/schemas/v1/*": [
+        "../schemas/src/v1/*"
       ]
     },
     "target": "ES2017"

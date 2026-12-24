@@ -1,4 +1,4 @@
-import { Settings as SettingsSchema } from "@sourcier/schemas/v3/index.type";
+import { Settings as SettingsSchema } from "@sourcier/schemas/v1/index.type";
 import { z } from "zod";
 
 export type ConfigSettings = Required<SettingsSchema>;

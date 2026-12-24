@@ -3,7 +3,7 @@ title: Indexing your code
 ---
 
 import SupportedPlatforms from '/snippets/platform-support.mdx'
-import ConfigSchema from '/snippets/schemas/v3/index.schema.mdx'
+import ConfigSchema from '/snippets/schemas/v1/index.schema.mdx'
 
 A **connection** represents Sourcier's link to a code host platform (GitHub, GitLab, etc). Connections are defined within the [config file](/docs/configuration/config-file) you provide Sourcier.
 
@@ -11,7 +11,7 @@ Each connection defines how Sourcier should authenticate and interact with a par
 
 ```json wrap icon="code" Example config with two connections
 {
-    "$schema": "https://raw.githubusercontent.com/uncycler/sourcier/main/schemas/v3/index.json",
+    "$schema": "https://raw.githubusercontent.com/uncycler/sourcier/main/schemas/v1/index.json",
     "connections": {
         // 1. A connection to GitHub.com
         "github-connection": {
@@ -93,7 +93,7 @@ Binary files cannot be indexed by Sourcier. See [#575](https://github.com/source
 ---
 
 <Accordion title="Reference">
-[schemas/v3/index.json](https://github.com/uncycler/sourcier/blob/main/schemas/v3/index.json)
+[schemas/v1/index.json](https://github.com/uncycler/sourcier/blob/main/schemas/v1/index.json)
 
 <ConfigSchema />
 

@@ -5,7 +5,7 @@ import {
     loadConfig,
     resolveConfigSettings,
 } from "@sourcier/shared";
-import type { ConnectionConfig } from "@sourcier/schemas/v3/connection.type";
+import type { ConnectionConfig } from "@sourcier/schemas/v1/connection.type";
 import chokidar, { FSWatcher } from 'chokidar';
 import {
     reconcileRepoIndexWork,

@@ -1,4 +1,4 @@
-import type { GithubConnectionConfig } from "@sourcier/schemas/v3/github.type";
+import type { GithubConnectionConfig } from "@sourcier/schemas/v1/github.type";
 import { expect, test, describe, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => {

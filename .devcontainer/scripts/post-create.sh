@@ -26,7 +26,7 @@ echo ""
 echo "[4/5] Creating default config.json..."
 cat > config.json << 'EOF'
 {
-    "$schema": "https://raw.githubusercontent.com/uncycler/sourcier/main/schemas/v3/index.json",
+    "$schema": "https://raw.githubusercontent.com/uncycler/sourcier/main/schemas/v1/index.json",
     "connections": {
         "github": {
             "type": "github",

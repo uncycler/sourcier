@@ -2,7 +2,7 @@ import { Octokit } from "@octokit/rest";
 import { RequestError } from "@octokit/request-error";
 import { getTokenFromConfig } from "@sourcier/shared";
 import { createLogger } from "@sourcier/shared";
-import { GithubConnectionConfig } from "@sourcier/schemas/v3/github.type";
+import { GithubConnectionConfig } from "@sourcier/schemas/v1/github.type";
 import { env } from "@sourcier/shared";
 import micromatch from "micromatch";
 import pLimit from "p-limit";

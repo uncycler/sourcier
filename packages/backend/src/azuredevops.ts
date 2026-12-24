@@ -1,4 +1,4 @@
-import { AzureDevOpsConnectionConfig } from "@sourcier/schemas/v3/azuredevops.type";
+import { AzureDevOpsConnectionConfig } from "@sourcier/schemas/v1/azuredevops.type";
 import { createLogger } from "@sourcier/shared";
 import { measure, fetchWithRetry } from "./utils.js";
 import micromatch from "micromatch";

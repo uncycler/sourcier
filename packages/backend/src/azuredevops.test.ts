@@ -1,4 +1,4 @@
-import type { AzureDevOpsConnectionConfig } from '@sourcier/schemas/v3/azuredevops.type';
+import type { AzureDevOpsConnectionConfig } from '@sourcier/schemas/v1/azuredevops.type';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
