@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Sourcier Public API",
-    "version": "v5.3.1",
+    "version": "latest",
     "description": "OpenAPI description for the public Sourcier REST endpoints used for search, repository listing, and file browsing. Authentication is instance-dependent: API keys are the standard integration mechanism, and some instances may allow anonymous access."
   },
   "tags": [

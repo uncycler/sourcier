@@ -1,9 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-// Same source as tools/generateOpenApi.ts; the `@sourcier/shared` build can be stale.
-import { SOURCIER_VERSION } from '../../../shared/src/version';
-import { createPublicOpenApiDocument } from './publicApiDocument';
+import { COMMITTED_SPEC_VERSION, createPublicOpenApiDocument } from './publicApiDocument';
 
 // `import.meta.url` is not a file URL under the jsdom environment.
 const repoRoot = path.resolve(__dirname, '../../../..');
@@ -41,7 +39,7 @@ describe('createPublicOpenApiDocument', () => {
 
     // If this fails, run `yarn workspace @sourcier/web openapi:generate`.
     it('matches the generated spec in docs', async () => {
-        const expected = JSON.parse(JSON.stringify(createPublicOpenApiDocument(SOURCIER_VERSION)));
+        const expected = JSON.parse(JSON.stringify(createPublicOpenApiDocument(COMMITTED_SPEC_VERSION)));
         const docsSpec = JSON.parse(await readFile(docsSpecPath, 'utf8'));
 
         expect(docsSpec).toEqual(expected);
