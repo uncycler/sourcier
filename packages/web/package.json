@@ -156,7 +156,7 @@
   },
   "devDependencies": {
     "@asteasolutions/zod-to-openapi": "9.3.0",
-    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite": "0.6.4",
     "@eslint/eslintrc": "^3",
     "@react-grab/mcp": "^0.1.23",
     "@tailwindcss/postcss": "^4.3.5",
