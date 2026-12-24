@@ -1,7 +1,6 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@sourcier/db";
 import { ArgumentParser } from "argparse";
-import { migrateDuplicateConnections } from "./scripts/migrate-duplicate-connections";
 import { injectUserData } from "./scripts/inject-user-data";
 import { confirmAction } from "./utils";
 import { injectRepoData } from "./scripts/inject-repo-data";
@@ -12,7 +11,6 @@ export interface Script {
 }
 
 export const scripts: Record<string, Script> = {
-    "migrate-duplicate-connections": migrateDuplicateConnections,
     "inject-user-data": injectUserData,
     "inject-repo-data": injectRepoData,
     "test-repo-query-perf": testRepoQueryPerf,
