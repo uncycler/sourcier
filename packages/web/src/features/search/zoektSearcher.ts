@@ -375,7 +375,7 @@ const transformZoektSearchResponse = async (response: ZoektGrpcSearchResponse, r
         // In this case, issue a error message and skip the file.
         // @see: https://github.com/sourcebot-dev/sourcebot/issues/669
         if (!repo) {
-            const errorMessage = `Unable to find repository "${file.repository}" in database for file "${file.file_name}". This can happen when a search shard exists for a repository that does not exist in the database. See https://github.com/sourcebot-dev/sourcebot/issues/669 for more details. Skipping file...`;
+            const errorMessage = `Unable to find repository "${file.repository}" in database for file "${file.file_name}". This can happen when a search shard exists for a repository that does not exist in the database. Skipping file...`;
 
             logger.error(errorMessage);
 

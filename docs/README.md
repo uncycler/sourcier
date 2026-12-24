@@ -1,32 +1,27 @@
-# Mintlify Starter Kit
+# Sourcier docs
 
-Click on `Use this template` to copy the Mintlify starter kit. The starter kit contains examples including
+This folder contains the Sourcier documentation, built with [Mintlify](https://mintlify.com).
 
-- Guide pages
-- Navigation
-- Customizations
-- API Reference pages
-- Use of popular components
+- `docs.json`: site configuration and navigation. Add new pages here so they appear in the sidebar.
+- `docs/`: documentation pages (`.mdx`).
+- `api-reference/`: the generated OpenAPI spec. Do not edit it by hand.
+- `images/`, `logo/` and `snippets/`: shared assets and reusable content.
 
-### Development
+## Preview locally
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mintlify) to preview the documentation changes locally. To install, use the following command
+Install the [Mintlify CLI](https://www.npmjs.com/package/mintlify), then run it from this folder:
 
-```
+```bash
 npm i -g mintlify
-```
-
-Run the following command at the root of your documentation (where docs.json is)
-
-```
 mintlify dev
 ```
 
-### Publishing Changes
+## Regenerate the API reference
 
-Install our Github App to auto propagate changes from your repo to your deployment. Changes will be deployed to production automatically after pushing to the default branch. Find the link to install on your dashboard. 
+From the repository root:
 
-#### Troubleshooting
+```bash
+yarn workspace @sourcier/web openapi:generate
+```
 
-- Mintlify dev isn't running - Run `mintlify install` it'll re-install dependencies.
-- Page loads as a 404 - Make sure you are running in a folder with `docs.json`
+See `CLAUDE.md` in the repository root for the documentation writing style.
