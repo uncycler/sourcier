@@ -22,7 +22,7 @@ export default authenticatedPage(async ({ org }) => {
                     <p className="text-md font-medium">Organization access</p>
                     <p className="text-sm text-muted-foreground">Configure how users can access your Sourcier deployment.{" "}
                         <a
-                            href="https://github.com/uncycler/sourcier/blob/main/docs/docs/configuration/auth/access-settings.mdx"
+                            href="https://sourcier.mautadine.com/docs/configuration/auth/access-settings"
                             target="_blank"
                             rel="noopener"
                             className="text-link hover:underline transition-colors"

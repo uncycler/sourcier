@@ -21,7 +21,7 @@ export const AuthMethodSelector = ({
         return (
             <div className="flex flex-col items-center justify-center w-full gap-2">
                 <p className="text-center font-medium">No authentication methods available. Please contact your administrator to configure authentication.</p>
-                <Link href="https://github.com/uncycler/sourcier/blob/main/docs/docs/configuration/auth/authentication.mdx" target="_blank" rel="noopener" className="text-link hover:underline">Learn more</Link>
+                <Link href="https://sourcier.mautadine.com/docs/configuration/auth/authentication" target="_blank" rel="noopener" className="text-link hover:underline">Learn more</Link>
             </div>
         )
     }

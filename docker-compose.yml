@@ -27,7 +27,7 @@ services:
       - REDIS_URL=${REDIS_URL:-redis://redis:6379} # CHANGEME
 
       # For the full list of environment variables see:
-      # https://github.com/uncycler/sourcier/blob/main/docs/docs/configuration/environment-variables.mdx
+      # https://sourcier.mautadine.com/docs/configuration/environment-variables
 
   postgres:
     image: docker.io/postgres:${POSTGRES_VERSION:-16}

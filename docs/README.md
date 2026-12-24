@@ -1,6 +1,6 @@
 # Sourcier docs
 
-This folder contains the Sourcier documentation, built with [Mintlify](https://mintlify.com).
+This folder contains the Sourcier documentation, built with [Mintlify](https://mintlify.com) and published at [sourcier.mautadine.com](https://sourcier.mautadine.com/docs/overview).
 
 - `docs.json`: site configuration and navigation. Add new pages here so they appear in the sidebar.
 - `docs/`: documentation pages (`.mdx`).
