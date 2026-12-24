@@ -10,7 +10,7 @@ INSTALL_DIR=/usr/local/bin
 
 cleanup() {
   cd /
-  rm -rf /tmp/ctags-$CTAGS_VERSION
+  rm -rf "/tmp/$CTAGS_ARCHIVE_TOP_LEVEL_DIR"
 }
 
 trap cleanup EXIT

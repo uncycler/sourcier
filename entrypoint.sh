@@ -48,24 +48,20 @@ if [ -z "$DATABASE_URL" ] && [ -n "$DATABASE_HOST" ] && [ -n "$DATABASE_USERNAME
 fi
 
 # As of v5, Sourcier no longer ships an embedded Postgres.
-# @see: https://docs.sourcebot.dev/docs/upgrade/v4-to-v5-guide
 if [ -z "$DATABASE_URL" ]; then
     echo -e "\e[31m[Error] DATABASE_URL is not set.\e[0m"
     echo -e "\e[31mAs of v5, Sourcier no longer ships an embedded Postgres database. You must provide a\e[0m"
     echo -e "\e[31mPostgres instance and set DATABASE_URL (e.g. postgresql://user:password@host:5432/sourcier).\e[0m"
     echo -e "\e[31mYou can also use DATABASE_HOST, DATABASE_USERNAME, DATABASE_PASSWORD, DATABASE_NAME, and\e[0m"
     echo -e "\e[31mDATABASE_ARGS to construct the connection string.\e[0m"
-    echo -e "\e[31mSee the migration guide: https://docs.sourcebot.dev/docs/upgrade/v4-to-v5-guide\e[0m"
     exit 1
 fi
 
 # As of v5, Sourcier no longer ships an embedded Redis.
-# @see: https://docs.sourcebot.dev/docs/upgrade/v4-to-v5-guide
 if [ -z "$REDIS_URL" ]; then
     echo -e "\e[31m[Error] REDIS_URL is not set.\e[0m"
     echo -e "\e[31mAs of v5, Sourcier no longer ships an embedded Redis instance. You must provide a Redis\e[0m"
     echo -e "\e[31minstance and set REDIS_URL (e.g. redis://host:6379).\e[0m"
-    echo -e "\e[31mSee the migration guide: https://docs.sourcebot.dev/docs/upgrade/v4-to-v5-guide\e[0m"
     exit 1
 fi
 
@@ -90,7 +86,6 @@ if [ ! -d "$DATA_CACHE_DIR" ]; then
 fi
 
 # As of v5, SOURCIER_ENCRYPTION_KEY must be provided explicitly via an environment variable.
-# @see: https://docs.sourcebot.dev/docs/upgrade/v4-to-v5-guide
 if [ -z "$SOURCIER_ENCRYPTION_KEY" ]; then
     echo -e "\e[31m[Error] SOURCIER_ENCRYPTION_KEY is not set.\e[0m"
     if [ -f "$DATA_CACHE_DIR/.secret" ]; then
@@ -99,14 +94,12 @@ if [ -z "$SOURCIER_ENCRYPTION_KEY" ]; then
     else
         echo -e "\e[31mGenerate one with 'openssl rand -base64 24' and set it as the SOURCIER_ENCRYPTION_KEY environment variable.\e[0m"
     fi
-    echo -e "\e[31mSee the migration guide: https://docs.sourcebot.dev/docs/upgrade/v4-to-v5-guide\e[0m"
     exit 1
 elif [ -f "$DATA_CACHE_DIR/.secret" ]; then
     echo -e "\e[33m[Warning] $DATA_CACHE_DIR/.secret is no longer used and stores the encryption key in plain text. Delete it.\e[0m"
 fi
 
 # As of v5, AUTH_SECRET must be provided explicitly via an environment variable.
-# @see: https://docs.sourcebot.dev/docs/upgrade/v4-to-v5-guide
 if [ -z "$AUTH_SECRET" ]; then
     echo -e "\e[31m[Error] AUTH_SECRET is not set.\e[0m"
     if [ -f "$DATA_CACHE_DIR/.authjs-secret" ]; then
@@ -115,7 +108,6 @@ if [ -z "$AUTH_SECRET" ]; then
     else
         echo -e "\e[31mGenerate one with 'openssl rand -base64 33' and set it as the AUTH_SECRET environment variable.\e[0m"
     fi
-    echo -e "\e[31mSee the migration guide: https://docs.sourcebot.dev/docs/upgrade/v4-to-v5-guide\e[0m"
     exit 1
 elif [ -f "$DATA_CACHE_DIR/.authjs-secret" ]; then
     echo -e "\e[33m[Warning] $DATA_CACHE_DIR/.authjs-secret is no longer used and stores the secret in plain text. Delete it.\e[0m"

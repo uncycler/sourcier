@@ -15,18 +15,8 @@
         "global": {
             "anchors": [
                 {
-                    "anchor": "Changelog",
-                    "href": "https://github.com/uncycler/sourcier",
-                    "icon": "list-check"
-                },
-                {
-                    "anchor": "Roadmap",
-                    "href": "https://github.com/sourcebot-dev/sourcebot/issues/459",
-                    "icon": "map"
-                },
-                {
                     "anchor": "Support",
-                    "href": "https://github.com/uncycler/sourcier/issues/new?template=get_help.md",
+                    "href": "https://github.com/uncycler/sourcier/issues/new",
                     "icon": "life-ring"
                 }
             ]
@@ -43,8 +33,7 @@
                                 "group": "Deploy Sourcier",
                                 "root": "docs/deployment/deploy-sourcier",
                                 "pages": [
-                                    "docs/deployment/docker-compose",
-                                    "docs/deployment/k8s"
+                                    "docs/deployment/docker-compose"
                                 ]
                             }
                         ]
