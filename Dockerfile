@@ -22,6 +22,9 @@ FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b98
 RUN printf '#!/bin/sh\nexec node "/app/$(sed -n "s/^yarnPath: *//p" /app/.yarnrc.yml)" "$@"\n' \
         > /usr/local/bin/yarn && \
     chmod +x /usr/local/bin/yarn
+# Do not send usage data to Vercel (Next.js) or Prisma. Every stage inherits this.
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV CHECKPOINT_DISABLE=1
 
 FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS go-alpine
 # ----------------------------------
@@ -89,8 +92,6 @@ RUN --mount=type=cache,target=/root/.yarn,id=yarn \
 
 COPY ./packages/web ./packages/web
 
-ENV NEXT_TELEMETRY_DISABLED=1
-
 # .next/cache holds the Turbopack/Next.js build cache, reused across builds.
 # - sharing=private: Turbopack's persistent cache is not safe for concurrent
 #   writers, so parallel builds on the same builder each get their own cache
@@ -140,7 +141,6 @@ ENV NEXT_PUBLIC_BUILD_COMMIT_SHA=$NEXT_PUBLIC_BUILD_COMMIT_SHA
 
 WORKDIR /app
 ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
 ENV DATA_DIR=/data
 ENV DATA_CACHE_DIR=$DATA_DIR/.sourcier
 # Valid values are: debug, info, warn, error
