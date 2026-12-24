@@ -39,7 +39,8 @@ RUN --mount=type=cache,target=/go/pkg/mod,id=gomod \
 COPY vendor/zoekt ./
 RUN --mount=type=cache,target=/go/pkg/mod,id=gomod \
     --mount=type=cache,target=/root/.cache/go-build,id=gobuild \
-    CGO_ENABLED=0 GOOS=linux go build -o /cmd/ ./cmd/...
+    CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /cmd/ \
+    ./cmd/zoekt-git-index ./cmd/zoekt-webserver
 # -------------------------
 
 # ------ Build shared libraries ------
@@ -181,50 +182,45 @@ RUN addgroup -g $GID sourcier && \
     mkdir /var/log/sourcier && \
     chown sourcier /var/log/sourcier
 
-COPY package.json yarn.lock* .yarnrc.yml ./
-COPY .yarn ./.yarn
+# The app directory must be accessible to both root and the sourcier user, so
+# files belong to sourcier and group 0, with the same permissions for both. Set
+# this on each COPY: a recursive chown or chmod in a later RUN would store every
+# file a second time in a new layer.
+COPY --chown=sourcier:0 --chmod=g=u package.json yarn.lock* .yarnrc.yml ./
+COPY --chown=sourcier:0 --chmod=g=u .yarn ./.yarn
 
 RUN mkdir -p ${DATA_CACHE_DIR}
 COPY --from=zoekt-builder \
 /cmd/zoekt-git-index \
-/cmd/zoekt-indexserver \
-/cmd/zoekt-mirror-github \
-/cmd/zoekt-mirror-gitiles \
-/cmd/zoekt-mirror-bitbucket-server \
-/cmd/zoekt-mirror-gitlab \
-/cmd/zoekt-mirror-gerrit \
 /cmd/zoekt-webserver \
-/cmd/zoekt-index \
 /usr/local/bin/
 
-RUN chown -R sourcier:sourcier /app
-
 # Copy zoekt proto files (needed for gRPC client at runtime)
-COPY --chown=sourcier:sourcier vendor/zoekt/grpc/protos /app/vendor/zoekt/grpc/protos
+COPY --chown=sourcier:0 --chmod=g=u vendor/zoekt/grpc/protos /app/vendor/zoekt/grpc/protos
 
 # Copy OpenAPI docs
-COPY --chown=sourcier:sourcier docs/api-reference/sourcier-public.openapi.json /app/docs/api-reference/sourcier-public.openapi.json
+COPY --chown=sourcier:0 --chmod=g=u docs/api-reference/sourcier-public.openapi.json /app/docs/api-reference/sourcier-public.openapi.json
 
 # Copy all of the things
-COPY --chown=sourcier:sourcier --from=web-builder /app/packages/web/public ./packages/web/public
-COPY --chown=sourcier:sourcier --from=web-builder /app/packages/web/.next/standalone ./
-COPY --chown=sourcier:sourcier --from=web-builder /app/packages/web/.next/static ./packages/web/.next/static
+COPY --chown=sourcier:0 --chmod=g=u --from=web-builder /app/packages/web/public ./packages/web/public
+COPY --chown=sourcier:0 --chmod=g=u --from=web-builder /app/packages/web/.next/standalone ./
+COPY --chown=sourcier:0 --chmod=g=u --from=web-builder /app/packages/web/.next/static ./packages/web/.next/static
 
-COPY --chown=sourcier:sourcier --from=backend-builder /app/node_modules ./node_modules
-COPY --chown=sourcier:sourcier --from=backend-builder /app/packages/backend ./packages/backend
+COPY --chown=sourcier:0 --chmod=g=u --from=backend-builder /app/node_modules ./node_modules
+COPY --chown=sourcier:0 --chmod=g=u --from=backend-builder /app/packages/backend ./packages/backend
 
-COPY --chown=sourcier:sourcier --from=shared-libs-builder /app/packages/db ./packages/db
-COPY --chown=sourcier:sourcier --from=shared-libs-builder /app/packages/schemas ./packages/schemas
-COPY --chown=sourcier:sourcier --from=shared-libs-builder /app/packages/shared ./packages/shared
-COPY --chown=sourcier:sourcier --from=shared-libs-builder /app/packages/queryLanguage ./packages/queryLanguage
+COPY --chown=sourcier:0 --chmod=g=u --from=shared-libs-builder /app/packages/db ./packages/db
+COPY --chown=sourcier:0 --chmod=g=u --from=shared-libs-builder /app/packages/schemas ./packages/schemas
+COPY --chown=sourcier:0 --chmod=g=u --from=shared-libs-builder /app/packages/shared ./packages/shared
+COPY --chown=sourcier:0 --chmod=g=u --from=shared-libs-builder /app/packages/queryLanguage ./packages/queryLanguage
 
 # Fixes git "dubious ownership" issues when the volume is mounted with different permissions to the container.
 RUN git config --system safe.directory "*"
 
-# Make app directory accessible to both root and sourcier user
-RUN chown -R sourcier /app \
-	&& chgrp -R 0  /app \
-	&& chmod -R g=u /app
+# COPY does not apply --chmod to the parent directories it creates. Fix only the
+# directories, which adds no file contents to the layer.
+RUN find /app -type d \( ! -user sourcier -o ! -group 0 -o ! -perm -020 \) \
+    -exec chown sourcier:0 {} + -exec chmod g=u {} +
 # Make data directory accessible to both root and sourcier user
 RUN chown -R sourcier /data
 
