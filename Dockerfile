@@ -234,6 +234,11 @@ RUN chmod +x ./entrypoint.sh
 # Instead, the user can be overridden at runtime with --user flag.
 # USER sourcier
 
+# The git tag of a release build. Declared last, so that a new version does not
+# invalidate the cache of the layers above.
+ARG SOURCIER_VERSION
+ENV SOURCIER_VERSION=$SOURCIER_VERSION
+
 EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"

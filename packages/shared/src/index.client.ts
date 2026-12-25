@@ -3,9 +3,6 @@ export {
     env
 } from "./env.client.js";
 export {
-    SOURCIER_VERSION,
-} from "./version.js";
-export {
     parseVersion,
     formatVersion,
     compareVersions,

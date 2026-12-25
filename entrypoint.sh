@@ -65,20 +65,7 @@ if [ -z "$REDIS_URL" ]; then
     exit 1
 fi
 
-# Extract version from version.ts
-VERSION_FILE="/app/packages/shared/src/version.ts"
-if [ -f "$VERSION_FILE" ]; then
-    SOURCIER_VERSION=$(grep -o '"v[^"]*"' "$VERSION_FILE" | tr -d '"')
-    # Validate extraction succeeded
-    if [ -z "$SOURCIER_VERSION" ]; then
-        echo -e "\e[33m[Warning] Failed to extract version from $VERSION_FILE. Setting to 'unknown'.\e[0m" >&2
-        SOURCIER_VERSION="unknown"
-    fi
-else
-    SOURCIER_VERSION="unknown"
-fi
-
-echo -e "\e[34m[Info] Sourcier version: $SOURCIER_VERSION\e[0m"
+echo -e "\e[34m[Info] Sourcier version: ${SOURCIER_VERSION:-dev}\e[0m"
 
 # Check if DATA_CACHE_DIR exists, if not create it
 if [ ! -d "$DATA_CACHE_DIR" ]; then

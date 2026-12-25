@@ -95,6 +95,12 @@ function errorJson(description: string) {
     };
 }
 
+/**
+ * Version written to the committed spec, so that it does not change with each
+ * release. `/api/openapi.json` replaces it with the running version.
+ */
+export const COMMITTED_SPEC_VERSION = 'latest';
+
 export function createPublicOpenApiDocument(version: string) {
     const registry = new OpenAPIRegistry();
 
