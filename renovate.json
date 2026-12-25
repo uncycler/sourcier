@@ -9,6 +9,9 @@
   "osvVulnerabilityAlerts": true,
   "separateMinorPatch": true,
   "platformAutomerge": false,
+  "git-submodules": {
+    "enabled": true
+  },
   "packageRules": [
     {
       "description": "Automerge fix releases once CI passes. The release age leaves time for a broken or compromised release to be pulled.",
