@@ -20,7 +20,7 @@ If you're not familiar with Sourcier [connections](/docs/connections/indexing-yo
             "useTfsPath": true,
             "repos": [
                 "organizationName/projectName/repoName",
-                "organizationName/projectName/repoName2
+                "organizationName/projectName/repoName2"
             ]
         }   
         ```
@@ -32,7 +32,7 @@ If you're not familiar with Sourcier [connections](/docs/connections/indexing-yo
             "deploymentType": "server",
             "repos": [
                 "organizationName/projectName/repoName",
-                "organizationName/projectName/repoName2
+                "organizationName/projectName/repoName2"
             ]
         }
         ```
@@ -81,7 +81,7 @@ If you're not familiar with Sourcier [connections](/docs/connections/indexing-yo
                 // projects that match these glob patterns
                 "projects": [
                     "projectstoExclude*"
-                ]
+                ],
                 // repos less than the defined min OR larger than the defined max
                 "size": {
                     // repos that are less than 1MB (in bytes)...
@@ -97,7 +97,7 @@ If you're not familiar with Sourcier [connections](/docs/connections/indexing-yo
 
 ## Authenticating with Azure Devops Server
 
-Azure Devops Server requires you to provide a PAT in order to index your repositories. To learn how to create PAT, check out the [Azure Devops docs](https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops&tabs=Windows).
+Azure Devops Server requires you to provide a PAT in order to index your repositories. To learn how to create a PAT, check out the [Azure Devops docs](https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops&tabs=Windows).
 Sourcier needs the `Read` access for the `Code` scope in order to find and clone your repos.
 
 Next, provide the access [token](/docs/configuration/config-file#tokens) via an environment variable which is referenced in the `token` property:
