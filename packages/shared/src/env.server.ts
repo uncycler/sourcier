@@ -28,6 +28,10 @@ export const resolveEnvironmentVariableOverridesFromConfig = async (config: Sour
     const start = performance.now();
 
     for (const [key, override] of Object.entries(config.environmentOverrides)) {
+        if (!override) {
+            continue;
+        }
+
         switch (override.type) {
             case 'token':
                 resolved[key] = await getTokenFromConfig(override.value);

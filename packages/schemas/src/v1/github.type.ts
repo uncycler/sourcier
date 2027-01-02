@@ -5,48 +5,70 @@ export interface GithubConnectionConfig {
    * GitHub Configuration
    */
   type: "github";
+  /**
+   * A Personal Access Token (PAT).
+   */
   token?: Token;
   /**
    * The URL of the GitHub host. Defaults to https://github.com
+   *
+   * @default "https://github.com"
    */
   url?: string;
   /**
    * List of users to sync with. All repositories that the user owns will be synced, unless explicitly defined in the `exclude` property.
+   *
+   * @default []
    */
   users?: string[];
   /**
    * List of organizations to sync with. All repositories in the organization visible to the provided `token` (if any) will be synced, unless explicitly defined in the `exclude` property.
+   *
+   * @default []
    */
   orgs?: string[];
   /**
    * List of individual repositories to sync with. Expected to be formatted as '{orgName}/{repoName}' or '{userName}/{repoName}'.
+   *
+   * @default []
    */
   repos?: string[];
   /**
    * List of repository topics to include when syncing. Only repositories that match at least one of the provided `topics` will be synced. If not specified, all repositories will be synced, unless explicitly defined in the `exclude` property. Glob patterns are supported.
    *
    * @minItems 1
+   * @default []
    */
   topics?: string[];
   exclude?: {
     /**
      * Exclude forked repositories from syncing.
+     *
+     * @default false
      */
     forks?: boolean;
     /**
      * Exclude archived repositories from syncing.
+     *
+     * @default false
      */
     archived?: boolean;
     /**
      * Exclude private repositories from syncing. Internal repositories are not affected.
+     *
+     * @default false
      */
     private?: boolean;
     /**
      * List of individual repositories to exclude from syncing. Glob patterns are supported.
+     *
+     * @default []
      */
     repos?: string[];
     /**
      * List of repository topics to exclude when syncing. Repositories that match one of the provided `topics` will be excluded from syncing. Glob patterns are supported.
+     *
+     * @default []
      */
     topics?: string[];
     /**
@@ -65,9 +87,6 @@ export interface GithubConnectionConfig {
   };
   revisions?: GitRevisions;
 }
-/**
- * A Personal Access Token (PAT).
- */
 export interface Token {
   /**
    * The name of the environment variable that contains the token.
@@ -80,10 +99,14 @@ export interface Token {
 export interface GitRevisions {
   /**
    * List of branches to include when indexing. For a given repo, only the branches that exist on the repo's remote *and* match at least one of the provided `branches` will be indexed. The default branch (HEAD) is always indexed. Glob patterns are supported. A maximum of 64 branches can be indexed, with any additional branches being ignored.
+   *
+   * @default []
    */
   branches?: string[];
   /**
    * List of tags to include when indexing. For a given repo, only the tags that exist on the repo's remote *and* match at least one of the provided `tags` will be indexed. Glob patterns are supported. A maximum of 64 tags can be indexed, with any additional tags being ignored.
+   *
+   * @default []
    */
   tags?: string[];
 }

@@ -1,6 +1,17 @@
 // THIS IS A AUTO-GENERATED FILE. DO NOT MODIFY MANUALLY!
 
-export interface BitbucketConnectionConfig {
+export type BitbucketConnectionConfig = (
+  | {
+      deploymentType: "cloud";
+    }
+  | {
+      deploymentType?: "server";
+      /**
+       * Bitbucket URL
+       */
+      url: string;
+    }
+) & {
   /**
    * Bitbucket configuration
    */
@@ -13,17 +24,26 @@ export interface BitbucketConnectionConfig {
    * The username to use for git clone authentication over HTTPS. If not set, falls back to 'user'. For API tokens, this is your Bitbucket username
    */
   gitUser?: string;
+  /**
+   * An authentication token.
+   */
   token?: Token;
   /**
    * Bitbucket URL
+   *
+   * @default "https://api.bitbucket.org/2.0"
    */
   url?: string;
   /**
    * The type of Bitbucket deployment
+   *
+   * @default "cloud"
    */
   deploymentType?: "cloud" | "server";
   /**
    * Sync all repositories visible to the provided `token` (if any) in the Bitbucket Server instance. This option is ignored if `deploymentType` is `cloud`.
+   *
+   * @default false
    */
   all?: boolean;
   /**
@@ -41,10 +61,14 @@ export interface BitbucketConnectionConfig {
   exclude?: {
     /**
      * Exclude archived repositories from syncing.
+     *
+     * @default false
      */
     archived?: boolean;
     /**
      * Exclude forked repositories from syncing.
+     *
+     * @default false
      */
     forks?: boolean;
     /**
@@ -53,10 +77,8 @@ export interface BitbucketConnectionConfig {
     repos?: string[];
   };
   revisions?: GitRevisions;
-}
-/**
- * An authentication token.
- */
+};
+
 export interface Token {
   /**
    * The name of the environment variable that contains the token.
@@ -69,10 +91,14 @@ export interface Token {
 export interface GitRevisions {
   /**
    * List of branches to include when indexing. For a given repo, only the branches that exist on the repo's remote *and* match at least one of the provided `branches` will be indexed. The default branch (HEAD) is always indexed. Glob patterns are supported. A maximum of 64 branches can be indexed, with any additional branches being ignored.
+   *
+   * @default []
    */
   branches?: string[];
   /**
    * List of tags to include when indexing. For a given repo, only the tags that exist on the repo's remote *and* match at least one of the provided `tags` will be indexed. Glob patterns are supported. A maximum of 64 tags can be indexed, with any additional tags being ignored.
+   *
+   * @default []
    */
   tags?: string[];
 }
