@@ -12,17 +12,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apidevtools/json-schema-ref-parser@npm:^11.9.3":
-  version: 11.9.3
-  resolution: "@apidevtools/json-schema-ref-parser@npm:11.9.3"
-  dependencies:
-    "@jsdevtools/ono": "npm:^7.1.3"
-    "@types/json-schema": "npm:^7.0.15"
-    js-yaml: "npm:^4.1.0"
-  checksum: 10c0/5745813b3d964279f387677b7a903ba6634cdeaf879ff3a331a694392cbc923763f398506df190be114f2574b8b570baab3e367c2194bb35f50147ff6cf27d7a
-  languageName: node
-  linkType: hard
-
 "@apidevtools/json-schema-ref-parser@npm:^16.0.0":
   version: 16.1.8
   resolution: "@apidevtools/json-schema-ref-parser@npm:16.1.8"
@@ -1898,13 +1887,6 @@ __metadata:
   version: 4.4.2
   resolution: "@js-sdsl/ordered-map@npm:4.4.2"
   checksum: 10c0/cc7e15dc4acf6d9ef663757279600bab70533d847dcc1ab01332e9e680bd30b77cdf9ad885cc774276f51d98b05a013571c940e5b360985af5eb798dc1a2ee2b
-  languageName: node
-  linkType: hard
-
-"@jsdevtools/ono@npm:^7.1.3":
-  version: 7.1.3
-  resolution: "@jsdevtools/ono@npm:7.1.3"
-  checksum: 10c0/a9f7e3e8e3bc315a34959934a5e2f874c423cf4eae64377d3fc9de0400ed9f36cb5fd5ebce3300d2e8f4085f557c4a8b591427a583729a87841fda46e6c216b9
   languageName: node
   linkType: hard
 
@@ -5518,7 +5500,7 @@ __metadata:
     glob: "npm:^15.0.0"
     http-status-codes: "npm:^2.3.0"
     ioredis: "npm:^6.0.0"
-    json-schema-to-typescript: "npm:^16.0.0"
+    json-schema-to-typescript: "npm:^18.0.0"
     lowdb: "npm:^8.0.0"
     micromatch: "npm:^4.0.8"
     p-limit: "npm:^7.2.0"
@@ -5571,7 +5553,7 @@ __metadata:
   dependencies:
     "@apidevtools/json-schema-ref-parser": "npm:^16.0.0"
     glob: "npm:^15.0.0"
-    json-schema-to-typescript: "npm:^16.0.0"
+    json-schema-to-typescript: "npm:^18.0.0"
     nodemon: "npm:^3.1.10"
     tsx: "npm:^4.21.0"
     typescript: "npm:^7.0.0"
@@ -6465,7 +6447,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/lodash@npm:^4.17.13, @types/lodash@npm:^4.17.25":
+"@types/lodash@npm:^4.17.13":
   version: 4.17.28
   resolution: "@types/lodash@npm:4.17.28"
   checksum: 10c0/f1f4277e33628bb1cadb88dfff8086ce2ef89d4b8755a3f63319ccc34b8fed006c9b4aa0b9d5ebcde1eb687cc041f502dd62313512b8c5a5518a1a07a71c3d46
@@ -11472,7 +11454,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-yaml@npm:^4.1.1, js-yaml@npm:^4.3.2":
+"js-yaml@npm:^4.3.2":
   version: 4.3.3
   resolution: "js-yaml@npm:4.3.3"
   dependencies:
@@ -11483,14 +11465,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-yaml@npm:^5.2.3":
-  version: 5.6.0
-  resolution: "js-yaml@npm:5.6.0"
+"js-yaml@npm:^5.4.1":
+  version: 5.6.2
+  resolution: "js-yaml@npm:5.6.2"
   dependencies:
     argparse: "npm:^3.0.3"
   bin:
     js-yaml: bin/js-yaml.mjs
-  checksum: 10c0/ce17a1209c69bdba8725dda4e9a2067eba89461dda23ed24cdfec7dab968b39e5fe1610c5d3cf2ab28588a2c93744ca270bbeb6f50dc618f076e5bd10c94e7fd
+  checksum: 10c0/46cdc8ccc80f8670d071e1a598a37a4a524db3a8b00ce9aacb3062ba8c6718aa3377171988ffd3f3cfd35e1e4840e6ae6c2ff2c306449d69bb82581636fce569
   languageName: node
   linkType: hard
 
@@ -11553,21 +11535,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"json-schema-to-typescript@npm:^16.0.0":
-  version: 16.0.0
-  resolution: "json-schema-to-typescript@npm:16.0.0"
+"json-schema-to-typescript@npm:^18.0.0":
+  version: 18.5.0
+  resolution: "json-schema-to-typescript@npm:18.5.0"
   dependencies:
-    "@apidevtools/json-schema-ref-parser": "npm:^11.9.3"
     "@types/json-schema": "npm:^7.0.15"
-    "@types/lodash": "npm:^4.17.25"
-    js-yaml: "npm:^5.2.3"
-    lodash: "npm:^4.18.1"
+    js-yaml: "npm:^5.4.1"
     minimist: "npm:^1.2.8"
-    prettier: "npm:^3.9.6"
+    picomatch: "npm:^4.0.4"
     tinyglobby: "npm:^0.2.17"
   bin:
+    json-schema-to-typescript: dist/src/cli.js
     json2ts: dist/src/cli.js
-  checksum: 10c0/a19f849774e5386de86fe97e6a0c1a25e275e4341c47109dc42a65e31d4bef981c782f03d43baa05c7bcd15d9176826c4438e408be9bde180ee947adde71171a
+  checksum: 10c0/9717e13e9be93e2d4ef377bc5e261677349a3f426da90245f30ee5a60cf73c737f4d0e60bc44a9e7a796aa39330a2963be13ab79f6daf23b84148b6925af7da4
   languageName: node
   linkType: hard
 
@@ -11875,7 +11855,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.17.11, lodash@npm:^4.17.21, lodash@npm:^4.18.1":
+"lodash@npm:^4.17.11, lodash@npm:^4.17.21":
   version: 4.18.1
   resolution: "lodash@npm:4.18.1"
   checksum: 10c0/757228fc68805c59789e82185135cf85f05d0b2d3d54631d680ca79ec21944ec8314d4533639a14b8bcfbd97a517e78960933041a5af17ecb693ec6eecb99a27
@@ -13856,15 +13836,6 @@ __metadata:
   version: 1.2.1
   resolution: "prelude-ls@npm:1.2.1"
   checksum: 10c0/b00d617431e7886c520a6f498a2e14c75ec58f6d93ba48c3b639cf241b54232d90daa05d83a9e9b9fef6baa63cb7e1e4602c2372fea5bc169668401eb127d0cd
-  languageName: node
-  linkType: hard
-
-"prettier@npm:3.10.3":
-  version: 3.10.3
-  resolution: "prettier@npm:3.10.3"
-  bin:
-    prettier: bin/prettier.cjs
-  checksum: 10c0/28437b5b3df06d93413e9e058a831896d1489eb685007ce88305a859127ec756ca59d7a50869b4165b01b7f0d18c334d24976848c2f1a63259b2b94db83fa471
   languageName: node
   linkType: hard
 
