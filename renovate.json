@@ -14,6 +14,17 @@
   },
   "packageRules": [
     {
+      "description": "One PR for all patch updates.",
+      "matchUpdateTypes": ["patch"],
+      "groupName": "all patch updates"
+    },
+    {
+      "description": "One PR for all minor updates. 0.x minors can be breaking, so they stay separate.",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "!/^0/",
+      "groupName": "all minor updates"
+    },
+    {
       "description": "Automerge fix releases once CI passes. The release age leaves time for a broken or compromised release to be pulled.",
       "matchUpdateTypes": ["patch"],
       "minimumReleaseAge": "3 days",
