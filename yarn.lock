@@ -309,14 +309,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@bull-board/api@npm:9.14.0":
-  version: 9.14.0
-  resolution: "@bull-board/api@npm:9.14.0"
+"@bull-board/api@npm:9.15.3":
+  version: 9.15.3
+  resolution: "@bull-board/api@npm:9.15.3"
   dependencies:
     redis-info: "npm:^3.1.0"
-    valibot: "npm:^1.5.0"
+    valibot: "npm:^1.6.0"
   peerDependencies:
-    "@bull-board/ui": 9.14.0
+    "@bull-board/ui": 9.15.3
     bull: ^4.16.5
     bullmq: ^5.56.0 || ^6.0.0
   peerDependenciesMeta:
@@ -324,39 +324,39 @@ __metadata:
       optional: true
     bullmq:
       optional: true
-  checksum: 10c0/3c85d47c84ab69a359c03ff9522caa7a08beafbd2ea111bb63c6c1f53af68b4efd92fb65e8ab0edc0df0eb31eca97576b6c5bd6a45013392ddb0442f5c129c2e
+  checksum: 10c0/17430a12417cbbdd15a65ad8b51681b37229d485f163768734b586b7b4ac3700782fe4c0b1f976bdaf8820900352b4fe2ba877fcf0b82d23e1fc0b50f8b3c616
   languageName: node
   linkType: hard
 
-"@bull-board/express@npm:9.14.0":
-  version: 9.14.0
-  resolution: "@bull-board/express@npm:9.14.0"
+"@bull-board/express@npm:9.15.3":
+  version: 9.15.3
+  resolution: "@bull-board/express@npm:9.15.3"
   dependencies:
-    "@bull-board/api": "npm:9.14.0"
-    "@bull-board/ui": "npm:9.14.0"
-    ejs: "npm:^6.0.1"
+    "@bull-board/api": "npm:9.15.3"
+    "@bull-board/ui": "npm:9.15.3"
+    ejs: "npm:^7.0.2"
     express: "npm:^5.3.0"
-  checksum: 10c0/1bce14a17ac767ce28d7faf011b2656d9003b11c1765336029517398d44bf42debae3a5e2d306facb369e93a37af7456cb90e165fa20996f5e070fafb99d0f8f
+  checksum: 10c0/eeb2450d3a3efd57f57facd8f5c415037fb83d7f68eb35c4c5a31609765d9f2b9b5f453ca578a89323105d3b8d88f58353aa8afbaa73c5cb5a6cd8ee950a4898
   languageName: node
   linkType: hard
 
-"@bull-board/metrics@npm:9.14.0":
-  version: 9.14.0
-  resolution: "@bull-board/metrics@npm:9.14.0"
+"@bull-board/metrics@npm:9.15.3":
+  version: 9.15.3
+  resolution: "@bull-board/metrics@npm:9.15.3"
   dependencies:
-    "@bull-board/api": "npm:9.14.0"
+    "@bull-board/api": "npm:9.15.3"
   peerDependencies:
     ioredis: ^5.0.0 || ^6.0.0
-  checksum: 10c0/a83afc57d0129f0700f6b284dc5a5a22a9778ce4bf825fadd3d212eacd7b73eee09432c06b1d644ddbec02338f66069eaf771bc3f270654fa29de509914a1815
+  checksum: 10c0/f110f9bb10d42d59a938f4d48b610c1b566b53a834169d50aa7fafac9a050eb4801001de22df0c9e6e7cf9bf525fe3855ab45f50d858e6b1590ff9fcc7091ccb
   languageName: node
   linkType: hard
 
-"@bull-board/ui@npm:9.14.0":
-  version: 9.14.0
-  resolution: "@bull-board/ui@npm:9.14.0"
+"@bull-board/ui@npm:9.15.3":
+  version: 9.15.3
+  resolution: "@bull-board/ui@npm:9.15.3"
   dependencies:
-    "@bull-board/api": "npm:9.14.0"
-  checksum: 10c0/020f7ce3cb55c3d24525c6d1a853a6ee82543db4c90e53202bba065f83abd86c3bb774269c0c93ff4f3e53d2bf1d78831df1344dc0ffdff09bc59a43e942bc49
+    "@bull-board/api": "npm:9.15.3"
+  checksum: 10c0/c36ea9f3bbb6d2af502b45429a5fe53a353257f807fb3a60e48d451f79a93ba2538d61cd7b69343baf39ac495a314f7ec43d77c833477709f0baaf62249b6c1d
   languageName: node
   linkType: hard
 
@@ -5487,10 +5487,10 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sourcier/backend@workspace:packages/backend"
   dependencies:
-    "@bull-board/api": "npm:9.14.0"
-    "@bull-board/express": "npm:9.14.0"
-    "@bull-board/metrics": "npm:9.14.0"
-    "@bull-board/ui": "npm:9.14.0"
+    "@bull-board/api": "npm:9.15.3"
+    "@bull-board/express": "npm:9.15.3"
+    "@bull-board/metrics": "npm:9.15.3"
+    "@bull-board/ui": "npm:9.15.3"
     "@coderabbitai/bitbucket": "npm:^1.1.3"
     "@gitbeaker/rest": "npm:^44.0.0"
     "@octokit/rest": "npm:^22.0.0"
@@ -9274,12 +9274,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ejs@npm:^6.0.1":
-  version: 6.0.1
-  resolution: "ejs@npm:6.0.1"
+"ejs@npm:^7.0.2":
+  version: 7.0.2
+  resolution: "ejs@npm:7.0.2"
   bin:
     ejs: bin/cli.js
-  checksum: 10c0/475665efdab9deb01448a0b136129d138483228520138b2fba7991330255e4e1050eae145124c26101ff1ab158bf5f506f19a8dae5996054fc7e76bb94a12ebd
+  checksum: 10c0/f5f8b44411766186e38aec59a4974612cc259121e58a6af40c04a5613218503a92386cedc9fe7faf474bf928596c4ede9b7ce98babcf08d6d2e55c7189617259
   languageName: node
   linkType: hard
 
@@ -16603,7 +16603,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"valibot@npm:^1.5.0":
+"valibot@npm:^1.6.0":
   version: 1.6.0
   resolution: "valibot@npm:1.6.0"
   peerDependencies:
