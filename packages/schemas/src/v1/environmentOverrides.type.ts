@@ -4,6 +4,7 @@
  * Environment variable overrides.
  */
 export interface EnvironmentOverrides {
+  CONFIG_PATH?: never;
   /**
    * This interface was referenced by `EnvironmentOverrides`'s JSON-Schema definition
    * via the `patternProperty` "^[a-zA-Z0-9_-]+$".
@@ -24,7 +25,8 @@ export interface EnvironmentOverrides {
     | {
         type: "boolean";
         value: boolean;
-      };
+      }
+    | undefined;
 }
 export interface Token {
   /**

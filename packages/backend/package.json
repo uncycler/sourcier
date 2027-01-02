@@ -16,7 +16,7 @@
         "@types/node": "^26.0.0",
         "@vitest/coverage-v8": "^5.0.0",
         "cross-env": "^10.0.0",
-        "json-schema-to-typescript": "^16.0.0",
+        "json-schema-to-typescript": "^18.0.0",
         "tsc-watch": "^8.0.0",
         "tsx": "^4.21.0",
         "typescript": "^7.0.0",

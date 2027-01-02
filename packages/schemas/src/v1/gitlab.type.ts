@@ -5,9 +5,14 @@ export interface GitlabConnectionConfig {
    * GitLab Configuration
    */
   type: "gitlab";
+  /**
+   * An authentication token.
+   */
   token?: Token;
   /**
    * The URL of the GitLab host. Defaults to https://gitlab.com
+   *
+   * @default "https://gitlab.com"
    */
   url?: string;
   /**
@@ -16,6 +21,8 @@ export interface GitlabConnectionConfig {
   webUrl?: string;
   /**
    * Sync all projects visible to the provided `token` (if any) in the GitLab instance. This option is ignored if `url` is either unset or set to https://gitlab.com .
+   *
+   * @default false
    */
   all?: boolean;
   /**
@@ -39,18 +46,26 @@ export interface GitlabConnectionConfig {
   exclude?: {
     /**
      * Exclude forked projects from syncing.
+     *
+     * @default false
      */
     forks?: boolean;
     /**
      * Exclude archived projects from syncing.
+     *
+     * @default false
      */
     archived?: boolean;
     /**
      * Exclude user-owned projects from syncing.
+     *
+     * @default false
      */
     userOwnedProjects?: boolean;
     /**
      * List of projects to exclude from syncing. Glob patterns are supported. The project's namespace must be specified, see: https://docs.gitlab.com/ee/user/namespace/
+     *
+     * @default []
      */
     projects?: string[];
     /**
@@ -60,9 +75,6 @@ export interface GitlabConnectionConfig {
   };
   revisions?: GitRevisions;
 }
-/**
- * An authentication token.
- */
 export interface Token {
   /**
    * The name of the environment variable that contains the token.
@@ -75,10 +87,14 @@ export interface Token {
 export interface GitRevisions {
   /**
    * List of branches to include when indexing. For a given repo, only the branches that exist on the repo's remote *and* match at least one of the provided `branches` will be indexed. The default branch (HEAD) is always indexed. Glob patterns are supported. A maximum of 64 branches can be indexed, with any additional branches being ignored.
+   *
+   * @default []
    */
   branches?: string[];
   /**
    * List of tags to include when indexing. For a given repo, only the tags that exist on the repo's remote *and* match at least one of the provided `tags` will be indexed. Glob patterns are supported. A maximum of 64 tags can be indexed, with any additional tags being ignored.
+   *
+   * @default []
    */
   tags?: string[];
 }

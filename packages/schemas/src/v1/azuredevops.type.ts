@@ -5,9 +5,14 @@ export interface AzureDevOpsConnectionConfig {
    * Azure DevOps Configuration
    */
   type: "azuredevops";
+  /**
+   * A Personal Access Token (PAT).
+   */
   token: Token;
   /**
    * The URL of the Azure DevOps host. For Azure DevOps Cloud, use https://dev.azure.com. For Azure DevOps Server, use your server URL.
+   *
+   * @default "https://dev.azure.com"
    */
   url?: string;
   /**
@@ -16,31 +21,45 @@ export interface AzureDevOpsConnectionConfig {
   deploymentType: "cloud" | "server";
   /**
    * Use legacy TFS path format (/tfs) in API URLs. Required for older TFS installations (TFS 2018 and earlier). When true, API URLs will include /tfs in the path (e.g., https://server/tfs/collection/_apis/...).
+   *
+   * @default false
    */
   useTfsPath?: boolean;
   /**
    * List of organizations to sync with. For Cloud, this is the organization name. For Server, this is the collection name. All projects and repositories visible to the provided `token` will be synced, unless explicitly defined in the `exclude` property.
+   *
+   * @default []
    */
   orgs?: string[];
   /**
    * List of specific projects to sync with. Expected to be formatted as '{orgName}/{projectName}' for Cloud or '{collectionName}/{projectName}' for Server.
+   *
+   * @default []
    */
   projects?: string[];
   /**
    * List of individual repositories to sync with. Expected to be formatted as '{orgName}/{projectName}/{repoName}'.
+   *
+   * @default []
    */
   repos?: string[];
   exclude?: {
     /**
      * Exclude disabled repositories from syncing.
+     *
+     * @default false
      */
     disabled?: boolean;
     /**
      * List of repositories to exclude from syncing. Glob patterns are supported.
+     *
+     * @default []
      */
     repos?: string[];
     /**
      * List of projects to exclude from syncing. Glob patterns are supported.
+     *
+     * @default []
      */
     projects?: string[];
     /**
@@ -59,9 +78,6 @@ export interface AzureDevOpsConnectionConfig {
   };
   revisions?: GitRevisions;
 }
-/**
- * A Personal Access Token (PAT).
- */
 export interface Token {
   /**
    * The name of the environment variable that contains the token.
@@ -74,10 +90,14 @@ export interface Token {
 export interface GitRevisions {
   /**
    * List of branches to include when indexing. For a given repo, only the branches that exist on the repo's remote *and* match at least one of the provided `branches` will be indexed. The default branch (HEAD) is always indexed. Glob patterns are supported. A maximum of 64 branches can be indexed, with any additional branches being ignored.
+   *
+   * @default []
    */
   branches?: string[];
   /**
    * List of tags to include when indexing. For a given repo, only the tags that exist on the repo's remote *and* match at least one of the provided `tags` will be indexed. Glob patterns are supported. A maximum of 64 tags can be indexed, with any additional tags being ignored.
+   *
+   * @default []
    */
   tags?: string[];
 }

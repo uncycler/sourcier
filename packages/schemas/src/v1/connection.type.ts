@@ -8,54 +8,154 @@ export type ConnectionConfig =
   | BitbucketConnectionConfig
   | AzureDevOpsConnectionConfig
   | GenericGitHostConnectionConfig;
+export type BitbucketConnectionConfig = (
+  | {
+      deploymentType: "cloud";
+    }
+  | {
+      deploymentType?: "server";
+      /**
+       * Bitbucket URL
+       */
+      url: string;
+    }
+) & {
+  /**
+   * Bitbucket configuration
+   */
+  type: "bitbucket";
+  /**
+   * The username to use for API authentication. For app passwords, this is your Bitbucket username. For API tokens, this is your Bitbucket account email address.
+   */
+  user?: string;
+  /**
+   * The username to use for git clone authentication over HTTPS. If not set, falls back to 'user'. For API tokens, this is your Bitbucket username
+   */
+  gitUser?: string;
+  /**
+   * An authentication token.
+   */
+  token?: Token;
+  /**
+   * Bitbucket URL
+   *
+   * @default "https://api.bitbucket.org/2.0"
+   */
+  url?: string;
+  /**
+   * The type of Bitbucket deployment
+   *
+   * @default "cloud"
+   */
+  deploymentType?: "cloud" | "server";
+  /**
+   * Sync all repositories visible to the provided `token` (if any) in the Bitbucket Server instance. This option is ignored if `deploymentType` is `cloud`.
+   *
+   * @default false
+   */
+  all?: boolean;
+  /**
+   * List of workspaces to sync. Ignored if deploymentType is server.
+   */
+  workspaces?: string[];
+  /**
+   * List of projects to sync
+   */
+  projects?: string[];
+  /**
+   * List of repos to sync
+   */
+  repos?: string[];
+  exclude?: {
+    /**
+     * Exclude archived repositories from syncing.
+     *
+     * @default false
+     */
+    archived?: boolean;
+    /**
+     * Exclude forked repositories from syncing.
+     *
+     * @default false
+     */
+    forks?: boolean;
+    /**
+     * List of specific repos to exclude from syncing.
+     */
+    repos?: string[];
+  };
+  revisions?: GitRevisions;
+};
 
 export interface GithubConnectionConfig {
   /**
    * GitHub Configuration
    */
   type: "github";
+  /**
+   * A Personal Access Token (PAT).
+   */
   token?: Token;
   /**
    * The URL of the GitHub host. Defaults to https://github.com
+   *
+   * @default "https://github.com"
    */
   url?: string;
   /**
    * List of users to sync with. All repositories that the user owns will be synced, unless explicitly defined in the `exclude` property.
+   *
+   * @default []
    */
   users?: string[];
   /**
    * List of organizations to sync with. All repositories in the organization visible to the provided `token` (if any) will be synced, unless explicitly defined in the `exclude` property.
+   *
+   * @default []
    */
   orgs?: string[];
   /**
    * List of individual repositories to sync with. Expected to be formatted as '{orgName}/{repoName}' or '{userName}/{repoName}'.
+   *
+   * @default []
    */
   repos?: string[];
   /**
    * List of repository topics to include when syncing. Only repositories that match at least one of the provided `topics` will be synced. If not specified, all repositories will be synced, unless explicitly defined in the `exclude` property. Glob patterns are supported.
    *
    * @minItems 1
+   * @default []
    */
   topics?: string[];
   exclude?: {
     /**
      * Exclude forked repositories from syncing.
+     *
+     * @default false
      */
     forks?: boolean;
     /**
      * Exclude archived repositories from syncing.
+     *
+     * @default false
      */
     archived?: boolean;
     /**
      * Exclude private repositories from syncing. Internal repositories are not affected.
+     *
+     * @default false
      */
     private?: boolean;
     /**
      * List of individual repositories to exclude from syncing. Glob patterns are supported.
+     *
+     * @default []
      */
     repos?: string[];
     /**
      * List of repository topics to exclude when syncing. Repositories that match one of the provided `topics` will be excluded from syncing. Glob patterns are supported.
+     *
+     * @default []
      */
     topics?: string[];
     /**
@@ -74,9 +174,6 @@ export interface GithubConnectionConfig {
   };
   revisions?: GitRevisions;
 }
-/**
- * A Personal Access Token (PAT).
- */
 export interface Token {
   /**
    * The name of the environment variable that contains the token.
@@ -89,10 +186,14 @@ export interface Token {
 export interface GitRevisions {
   /**
    * List of branches to include when indexing. For a given repo, only the branches that exist on the repo's remote *and* match at least one of the provided `branches` will be indexed. The default branch (HEAD) is always indexed. Glob patterns are supported. A maximum of 64 branches can be indexed, with any additional branches being ignored.
+   *
+   * @default []
    */
   branches?: string[];
   /**
    * List of tags to include when indexing. For a given repo, only the tags that exist on the repo's remote *and* match at least one of the provided `tags` will be indexed. Glob patterns are supported. A maximum of 64 tags can be indexed, with any additional tags being ignored.
+   *
+   * @default []
    */
   tags?: string[];
 }
@@ -101,9 +202,14 @@ export interface GitlabConnectionConfig {
    * GitLab Configuration
    */
   type: "gitlab";
-  token?: Token1;
+  /**
+   * An authentication token.
+   */
+  token?: Token;
   /**
    * The URL of the GitLab host. Defaults to https://gitlab.com
+   *
+   * @default "https://gitlab.com"
    */
   url?: string;
   /**
@@ -112,6 +218,8 @@ export interface GitlabConnectionConfig {
   webUrl?: string;
   /**
    * Sync all projects visible to the provided `token` (if any) in the GitLab instance. This option is ignored if `url` is either unset or set to https://gitlab.com .
+   *
+   * @default false
    */
   all?: boolean;
   /**
@@ -135,18 +243,26 @@ export interface GitlabConnectionConfig {
   exclude?: {
     /**
      * Exclude forked projects from syncing.
+     *
+     * @default false
      */
     forks?: boolean;
     /**
      * Exclude archived projects from syncing.
+     *
+     * @default false
      */
     archived?: boolean;
     /**
      * Exclude user-owned projects from syncing.
+     *
+     * @default false
      */
     userOwnedProjects?: boolean;
     /**
      * List of projects to exclude from syncing. Glob patterns are supported. The project's namespace must be specified, see: https://docs.gitlab.com/ee/user/namespace/
+     *
+     * @default []
      */
     projects?: string[];
     /**
@@ -156,23 +272,19 @@ export interface GitlabConnectionConfig {
   };
   revisions?: GitRevisions;
 }
-/**
- * An authentication token.
- */
-export interface Token1 {
-  /**
-   * The name of the environment variable that contains the token.
-   */
-  env: string;
-}
 export interface GiteaConnectionConfig {
   /**
    * Gitea Configuration
    */
   type: "gitea";
-  token?: Token2;
+  /**
+   * A Personal Access Token (PAT).
+   */
+  token?: Token;
   /**
    * The URL of the Gitea host. Defaults to https://gitea.com
+   *
+   * @default "https://gitea.com"
    */
   url?: string;
   /**
@@ -190,27 +302,24 @@ export interface GiteaConnectionConfig {
   exclude?: {
     /**
      * Exclude forked repositories from syncing.
+     *
+     * @default false
      */
     forks?: boolean;
     /**
      * Exclude archived repositories from syncing.
+     *
+     * @default false
      */
     archived?: boolean;
     /**
      * List of individual repositories to exclude from syncing. Glob patterns are supported.
+     *
+     * @default []
      */
     repos?: string[];
   };
   revisions?: GitRevisions;
-}
-/**
- * A Personal Access Token (PAT).
- */
-export interface Token2 {
-  /**
-   * The name of the environment variable that contains the token.
-   */
-  env: string;
 }
 export interface GerritConnectionConfig {
   /**
@@ -232,86 +341,32 @@ export interface GerritConnectionConfig {
     projects?: string[];
     /**
      * Exclude read-only projects from syncing.
+     *
+     * @default false
      */
     readOnly?: boolean;
     /**
      * Exclude hidden projects from syncing.
+     *
+     * @default false
      */
     hidden?: boolean;
   };
   revisions?: GitRevisions;
-}
-export interface BitbucketConnectionConfig {
-  /**
-   * Bitbucket configuration
-   */
-  type: "bitbucket";
-  /**
-   * The username to use for API authentication. For app passwords, this is your Bitbucket username. For API tokens, this is your Bitbucket account email address.
-   */
-  user?: string;
-  /**
-   * The username to use for git clone authentication over HTTPS. If not set, falls back to 'user'. For API tokens, this is your Bitbucket username
-   */
-  gitUser?: string;
-  token?: Token3;
-  /**
-   * Bitbucket URL
-   */
-  url?: string;
-  /**
-   * The type of Bitbucket deployment
-   */
-  deploymentType?: "cloud" | "server";
-  /**
-   * Sync all repositories visible to the provided `token` (if any) in the Bitbucket Server instance. This option is ignored if `deploymentType` is `cloud`.
-   */
-  all?: boolean;
-  /**
-   * List of workspaces to sync. Ignored if deploymentType is server.
-   */
-  workspaces?: string[];
-  /**
-   * List of projects to sync
-   */
-  projects?: string[];
-  /**
-   * List of repos to sync
-   */
-  repos?: string[];
-  exclude?: {
-    /**
-     * Exclude archived repositories from syncing.
-     */
-    archived?: boolean;
-    /**
-     * Exclude forked repositories from syncing.
-     */
-    forks?: boolean;
-    /**
-     * List of specific repos to exclude from syncing.
-     */
-    repos?: string[];
-  };
-  revisions?: GitRevisions;
-}
-/**
- * An authentication token.
- */
-export interface Token3 {
-  /**
-   * The name of the environment variable that contains the token.
-   */
-  env: string;
 }
 export interface AzureDevOpsConnectionConfig {
   /**
    * Azure DevOps Configuration
    */
   type: "azuredevops";
-  token: Token4;
+  /**
+   * A Personal Access Token (PAT).
+   */
+  token: Token;
   /**
    * The URL of the Azure DevOps host. For Azure DevOps Cloud, use https://dev.azure.com. For Azure DevOps Server, use your server URL.
+   *
+   * @default "https://dev.azure.com"
    */
   url?: string;
   /**
@@ -320,31 +375,45 @@ export interface AzureDevOpsConnectionConfig {
   deploymentType: "cloud" | "server";
   /**
    * Use legacy TFS path format (/tfs) in API URLs. Required for older TFS installations (TFS 2018 and earlier). When true, API URLs will include /tfs in the path (e.g., https://server/tfs/collection/_apis/...).
+   *
+   * @default false
    */
   useTfsPath?: boolean;
   /**
    * List of organizations to sync with. For Cloud, this is the organization name. For Server, this is the collection name. All projects and repositories visible to the provided `token` will be synced, unless explicitly defined in the `exclude` property.
+   *
+   * @default []
    */
   orgs?: string[];
   /**
    * List of specific projects to sync with. Expected to be formatted as '{orgName}/{projectName}' for Cloud or '{collectionName}/{projectName}' for Server.
+   *
+   * @default []
    */
   projects?: string[];
   /**
    * List of individual repositories to sync with. Expected to be formatted as '{orgName}/{projectName}/{repoName}'.
+   *
+   * @default []
    */
   repos?: string[];
   exclude?: {
     /**
      * Exclude disabled repositories from syncing.
+     *
+     * @default false
      */
     disabled?: boolean;
     /**
      * List of repositories to exclude from syncing. Glob patterns are supported.
+     *
+     * @default []
      */
     repos?: string[];
     /**
      * List of projects to exclude from syncing. Glob patterns are supported.
+     *
+     * @default []
      */
     projects?: string[];
     /**
@@ -362,15 +431,6 @@ export interface AzureDevOpsConnectionConfig {
     };
   };
   revisions?: GitRevisions;
-}
-/**
- * A Personal Access Token (PAT).
- */
-export interface Token4 {
-  /**
-   * The name of the environment variable that contains the token.
-   */
-  env: string;
 }
 export interface GenericGitHostConnectionConfig {
   /**
